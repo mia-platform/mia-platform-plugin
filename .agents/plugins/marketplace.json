@@ -1,0 +1,20 @@
+{
+  "name": "mia-platform",
+  "interface": {
+    "displayName": "Mia-Platform"
+  },
+  "plugins": [
+    {
+      "name": "mia-platform-flow",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

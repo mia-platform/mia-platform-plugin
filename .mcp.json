@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "mia-platform-flow": {
+      "type": "http",
+      "url": "https://next.flow.cloud.mia-platform.eu/sandbox/mcp",
+      "oauth": {
+        "clientId": "https://claude.ai/oauth/claude-code-client-metadata"
+      }
+    }
+  }
+}

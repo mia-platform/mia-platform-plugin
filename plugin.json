@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "mia-platform-flow",
+  "version": "0.26.0",
+  "description": "Mia-Platform Flow: build, preview and ship apps in the sandbox Flow gives you, with Flow's build rules.",
+  "author": {
+    "name": "Mia-Platform",
+    "url": "https://mia-platform.eu"
+  },
+  "homepage": "https://mia-platform.eu",
+  "repository": "https://github.com/mia-platform/mia-flow-plugin",
+  "license": "LicenseRef-Mia-Platform-Proprietary",
+  "keywords": [
+    "mia-platform",
+    "flow",
+    "sandbox",
+    "mcp",
+    "preview",
+    "ai-app-builder",
+    "developer-tools"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Mia-Platform Flow",
+        "shortDescription": "Build apps with Flow",
+        "longDescription": "Mia-Platform Flow from ChatGPT, in the sandbox Flow gives you: create and change projects, run live previews, debug failing requests from traces, inspect data safely, test API endpoints, run quality checks before publishing, and manage environment variables, secrets and scheduled jobs, following Flow's build rules.",
+        "developerName": "Mia-Platform",
+        "category": "Developer Tools",
+        "websiteURL": "https://mia-platform.eu",
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png"
+      }
+    }
+  }
+}

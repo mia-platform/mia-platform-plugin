@@ -1,0 +1,11 @@
+{
+  "name": "mia-platform-flow",
+  "version": "0.26.0",
+  "description": "Mia-Platform Flow: build, preview and ship apps in the sandbox Flow gives you, with Flow's build rules.",
+  "mcpServers": {
+    "mia-platform-flow": {
+      "httpUrl": "https://next.flow.cloud.mia-platform.eu/sandbox/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}
