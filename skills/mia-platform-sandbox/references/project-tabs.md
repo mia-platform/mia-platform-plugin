@@ -1,8 +1,8 @@
 # Data, Traces, API, Quality, Apps, Publish and FinOps tools
 
-The tools behind Flow's Data, Traces, API and Quality tabs. They act on the open project (pass `project_id` or its `project_ref` once the session has opened several). Every answer is bounded: a cut list
+The tools behind Mia-Platform's Data, Traces, API and Quality tabs. They act on the open project (pass `project_id` or its `project_ref` once the session has opened several). Every answer is bounded: a cut list
 says `truncated`, `shown`, `omitted` and how to see the rest (`next_offset`, `next_cursor`, `next_token`, a smaller
-`limit`, a filter). Most answers carry `flow_url`, the tab in Flow to give the person.
+`limit`, a filter). Most answers carry `flow_url`, the tab in Mia-Platform to give the person.
 
 ## Traces: why a request failed
 
@@ -58,12 +58,12 @@ SQLite is read only here: change its `db/sqlite/*.sql` files instead.
 
 - `vfs_data (what: restore_points)` (viewer): newest first; `kind` auto (hourly: last 24 hourly and 7 daily kept), manual
   (saved, kept until deleted), pre-change (taken before a destructive Data tab write or `vfs_data_apply_write`; their
-  answers carry `restore_point`), backup (made from the admin's nightly backup in Flow's Data tab). With
+  answers carry `restore_point`), backup (made from the admin's nightly backup in Mia-Platform's Data tab). With
   `restore_point_id`: its stores, tables / collections / keys / buckets with counts, and skipped stores with why.
 - `vfs_data_restore (action: save)(name, summary)` (editor).
 - `vfs_data_restore(restore_point_id, stores?, confirm, summary)` (editor): only after the person's explicit go-ahead;
   `confirm` is the project's name. The answer lists each store restored or not, the "Before restoring" point (to undo)
-  and the services restarted. In Flow: the Data tab's Restore points (`sandbox_open_project(action="flow", tab="data")`).
+  and the services restarted. In Mia-Platform: the Data tab's Restore points (`sandbox_open_project(action="flow", tab="data")`).
 
 ## API: try an endpoint
 
@@ -71,7 +71,7 @@ SQLite is read only here: change its `db/sqlite/*.sql` files instead.
 |---|---|
 | `vfs_api(service?)` | Each service's endpoints: method, path, params, body, required auth (`user`, `role:admin`), file and line. |
 | `vfs_api (action: users)(service)` | The app's own accounts (from `vfs_scaffold_auth`). |
-| `vfs_api (action: create_test_user)(service, role?)` | A test account Flow signs in as (its password never leaves Flow). Editors. |
+| `vfs_api (action: create_test_user)(service, role?)` | A test account Mia-Platform signs in as (its password never leaves Mia-Platform). Editors. |
 | `vfs_api_send(service, method?, path, query?, headers?, body?, as?)` | One request through the preview: `status`, `headers`, `body` (16 KB), `ms`, the service's `logs` while it ran, and what was `sent` (secrets masked). |
 
 `as`: `{kind: "visitor"}` (default), `{kind: "user", user_id}`, `{kind: "token", header_name?, header_value}`. The service
@@ -87,7 +87,7 @@ must be running (`vfs_get_preview_url`). Viewers can send GET, HEAD and OPTIONS 
 When the server needs a sign-in, the `mcp_auth` error carries `signIn` (the options) and a `hint` that says how to retry:
 for a shared token the code checks (e.g. `MCP_TOKEN`), set it with `vfs_env_set(secret: true, any long random value)`,
 restart the service, then retry with `as: {kind: "token", header_name, header_value}`; or ask the person for a token; or
-`as: {kind: "user", user_id}` (`vfs_api (action: users)`). OAuth sign-in and "Use my Flow sign-in" run only in Flow's MCP tab
+`as: {kind: "user", user_id}` (`vfs_api (action: users)`). OAuth sign-in and "Use my Mia-Platform sign-in" run only in Mia-Platform's MCP tab
 (`flow_url`): send the person there. Never put a token in the code.
 
 ## Quality: check before publishing
@@ -99,7 +99,7 @@ restart the service, then retry with `as: {kind: "token", header_name, header_va
 | `vfs_quality (view: status)(run_id?, wait_seconds?)` | While it runs: `done: false`, each check `queued` / `running` / `done`, `checks_done` of `total`, `left`, `eta_seconds`. Once done (`done: true`): each check's status, `failing_checks`, the gate, `started_services`. `wait_seconds` (100 s max) answers as soon as the run ends. |
 | `vfs_quality(view="results", check?, framework?, status?, severity?, file?, service?, blocking_only?, include_ignored?, offset?, limit?)` | The findings, worst first: `severity`, `rule`, `message`, `location` (`file:line`), `fix` when known, `blocks_publish`. Paged: `limit` up to 200, `next_offset`. `check="provenance"`: the signed releases; `check="compliance"`: the controls and their evidence. |
 | `vfs_quality (view: package)(name, version?, ecosystem?, packages?)` | Package info before installing (`ecosystem` npm or pypi, `packages` to compare up to 20): its licence as declared and as its files ship it (`mismatch`), whether the allow list accepts it (`allowed`), its known vulnerabilities (CVE ids, `fixed_in`). |
-| `vfs_quality (view: sbom)(format?, ecosystem?, service?, q?, offset?, limit?)` | Components by ecosystem and licence, a page of them, and `download`: the full CycloneDX 1.5 or SPDX 2.3 file from the Quality tab in Flow. |
+| `vfs_quality (view: sbom)(format?, ecosystem?, service?, q?, offset?, limit?)` | Components by ecosystem and licence, a page of them, and `download`: the full CycloneDX 1.5 or SPDX 2.3 file from the Quality tab in Mia-Platform. |
 | `vfs_quality_settings(action?, summary?, settings?, ignore?, index?)` | `get` (default, anyone): `.flow/quality.yaml`, what runs on change / before Publish (`when`), what blocks (`gate`), the licence allow list, the ignore rules with their `index`. Editors, with `summary`: `set` (merge only the parts given), `recommended`, `add_ignore` (`{what, reason, until}`, `check?`, `path?`), `remove_ignore(index)`. |
 
 Check ids: `tests`, `lint`, `secrets`, `security`, `vulnerabilities`, `dependencies`, `sbom`, `readiness` (production
@@ -109,7 +109,7 @@ in Postgres/Mongo column names, no delete or retention; field names only, never 
 OpenAPI or code routes against the last published snapshot: removed endpoints, changed methods, new required params,
 removed response fields = breaking; endpoints without login as a hint), `performance` (bundle size of web services,
 p50/p95 per route from Traces, budgets) and `accessibility` (axe-core in the person's browser on the running preview:
-no tool runs it; they press "Run all checks" in Flow's Quality tab, then `vfs_quality(view="results", check="accessibility")` reads
+no tool runs it; they press "Run all checks" in Mia-Platform's Quality tab, then `vfs_quality(view="results", check="accessibility")` reads
 it). Blocking by default: critical vulnerabilities, high ones with a fix open over 7 days, failing tests, coverage under 70%,
 live secrets, lint errors, licences not allowed, and readiness items that break production. Off by default (warn only):
 accessibility, bundle and p95 budgets, personal data in logs, breaking API changes. No lockfile: dependencies say which
@@ -118,8 +118,8 @@ lockfile (`npm install --package-lock-only` in the service) rather than ignoring
 
 Missing checks are gaps, never passes: `vfs_quality (view: status)` and `vfs_quality` list them under `missing` (`kind`
 `tests` | `coverage` | `lint` | `vulnerabilities`, `service`, `fix`, `blocks_publish`). No tests in a service with code, or
-tests Flow cannot run, fails "Any failing test"; no coverage report fails the coverage rule (when those rules are on); every
-gap keeps the score under 100%. Add what is missing. Only a person waives a gap, with a reason, in Flow's Quality settings
+tests Mia-Platform cannot run, fails "Any failing test"; no coverage report fails the coverage rule (when those rules are on); every
+gap keeps the score under 100%. Add what is missing. Only a person waives a gap, with a reason, in Mia-Platform's Quality settings
 (`waived` then lists it); never write a waiver yourself.
 
 Proof (`vfs_quality(view="results", check=…)`, also summarised in `vfs_quality`):
@@ -130,12 +130,12 @@ Proof (`vfs_quality(view="results", check=…)`, also summarised in `vfs_quality
   the last attestation no longer verifies.
 - `compliance` (`framework`: `asvs` | `iso27001`, `status`: `evidenced` | `failing` | `no_evidence` | `not_covered`): the
   OWASP ASVS 4.0.3 and ISO/IEC 27001:2022 Annex A controls, the Quality evidence that helps with each (`partial` when
-  Flow can only partly evidence it) and links to the runs and attestations. It is evidence for an assessment, never a
+  Mia-Platform can only partly evidence it) and links to the runs and attestations. It is evidence for an assessment, never a
   certification: never say the project is compliant or certified.
 
 `severity` filters at least that bad (`high` gives critical and high). An ignore rule needs a reason and an end date within
 a year; it hides matching findings (`include_ignored=true` shows them, marked) until then. Publishing past a blocked gate
-(an override) is not a tool: only the project owner does it, in Flow's Quality tab, with a written reason. Quality off in
+(an override) is not a tool: only the project owner does it, in Mia-Platform's Quality tab, with a written reason. Quality off in
 the sandbox: `code: "disabled"`.
 
 A typical session: `vfs_quality_run(before_publish=true, start_services=true)` → `vfs_quality (view: status)(wait_seconds=90)` until `done`: blocked by
@@ -164,7 +164,7 @@ Mail environment of every service: `SMTP_HOST` (127.0.0.1), `SMTP_PORT`, `SMTP_S
 `SMTP_PASSWORD` (also `SMTP_PASS`), `SMTP_URL`, `FLOW_MAIL_FROM`. The relay requires SMTP AUTH with `SMTP_USER` and
 `SMTP_PASSWORD`: a client that does not log in is refused (530 "Authentication required"). The From is always the
 organisation's; recipients: the person and the organisation's domains; a daily limit per sandbox (100 by default). Every
-message is in the project's Activity (who and how many, never the content) and in Flow's External Services tab (Mail; CRMs, messaging systems and external APIs are coming).
+message is in the project's Activity (who and how many, never the content) and in Mia-Platform's External Services tab (Mail; CRMs, messaging systems and external APIs are coming).
 
 ```js
 const nodemailer = require('nodemailer')
@@ -188,13 +188,13 @@ are listed as values to provide in the target environment.
 | Tool | Use it for |
 |---|---|
 | `vfs_how_it_runs(action="list", service?)` | Per service: `builders` (`id`, `kind`, `options` with `value`/`command`, `needs_docker`), `recommended`, `in_use` (`id`, `option`, `port`, `summary`, `saved`) and `service_json`; `docker` says whether Docker is on. Viewers too. |
-| `vfs_how_it_runs(action="set", service, builder, option?, port?)` / `custom={start, port?, install?, build?}` / `stack=true`, `restart?` | Writes the service's `.flow/service.json` as Flow's picker does (other keys kept). Errors in the picker's words: one line, at most 500 characters, a port 1-65535, `no_docker`. Editors. |
-| `vfs_runnables(action="list")` | Each service's `files` (`path`, `kind`, `state` found / pinned / ignored, `compose_services`, `problems`, `warnings`, `missing_mounts` with a ready-made `vfs_env_set (action: set_file) … provides` call, `runner_name`, `entry`), `outside` (compose files Flow does not run where they are), `choices`, `default_app`. Viewers too. |
+| `vfs_how_it_runs(action="set", service, builder, option?, port?)` / `custom={start, port?, install?, build?}` / `stack=true`, `restart?` | Writes the service's `.flow/service.json` as Mia-Platform's picker does (other keys kept). Errors in the picker's words: one line, at most 500 characters, a port 1-65535, `no_docker`. Editors. |
+| `vfs_runnables(action="list")` | Each service's `files` (`path`, `kind`, `state` found / pinned / ignored, `compose_services`, `problems`, `warnings`, `missing_mounts` with a ready-made `vfs_env_set (action: set_file) … provides` call, `runner_name`, `entry`), `outside` (compose files Mia-Platform does not run where they are), `choices`, `default_app`. Viewers too. |
 | `vfs_runnables(action="pin" \| "unpin" \| "ignore" \| "unignore", path)` | Saves the choice in `.flow/project.json` `runnables`. Editors. |
 | `vfs_runnables(action="start" \| "stop", path, compose_service?)` | A pinned file's own session (`<service>--<kind>-<file>`), or one service of a running compose app. Needs "Docker in the sandbox"; refused while it has `problems`. Editors. |
 | `vfs_runnables(action="status" \| "logs", path, compose_service?, tail?)` | The session's state and each compose service's state and the entry point; one compose service's last lines (`tail` up to 1000), else the session's recent output. Viewers too. |
 | `vfs_runnables(action="set_entry", path, entry={service, port} \| null)` | The compose service the preview opens; next start. Editors. |
-| `vfs_runnables(action="set_default_app", service \| path \| clear)` | What "Open app" opens first: a service, a pinned file, or Flow's own guess. Editors. |
+| `vfs_runnables(action="set_default_app", service \| path \| clear)` | What "Open app" opens first: a service, a pinned file, or Mia-Platform's own guess. Editors. |
 | `vfs_image_services(action="catalog")` | Services that run a container image (RabbitMQ, OpenSearch, NATS, MySQL, any image) and whether Docker is on. Viewers too. |
 | `vfs_image_services(action="add", name, from? \| image, port?, protocol?, ports?, env?, args?, volume?, memory?)` | Creates `services/<name>` running that image (digest pinned; no port: a worker). Needs "Docker in the sandbox". The other services read `<NAME>_HOST` / `<NAME>_PORT`. Editors. |
 
@@ -206,12 +206,12 @@ by Console Next's permissions.
 | Tool | Use it for |
 |---|---|
 | `vfs_publish_info` | Where the project can go besides Console: Git with the person's connected accounts, the organization's image registry, GitOps. |
-| `vfs_publish_info (view: deploy_files)(what?, environments?, path?)` | The deployment files Flow generates (`chart`, `compose`, `gitops`, `summary`): the list, or one file with `path`. |
+| `vfs_publish_info (view: deploy_files)(what?, environments?, path?)` | The deployment files Mia-Platform generates (`chart`, `compose`, `gitops`, `summary`): the list, or one file with `path`. |
 | `vfs_publish_git(repo_url? \| create, branch?, new_branch?, merge_request?, message?, account?, include_deploy?)` | Pushes the code (no secrets, dependencies or brain) and `deploy/` to a new or existing repository with the person's account, optionally on a new branch with a merge request. |
 | `vfs_publish_git (layout: gitops)(...same as vfs_publish_git, environments?)` | Pushes the GitOps layout (Helm chart, values per environment, Argo CD and Flux files; no source code). |
 | `vfs_publish_images(services?, platforms?, tag?, chart?)` → `vfs_publish_info (view: images_status)(run_id?)` | Builds, signs (SBOM, provenance) and pushes each service's image and the Helm chart to the organization's registry; answers a run at once, then poll its status. |
 | `vfs_publish_info (view: releases)` | What was published besides Console, newest first: image digests, charts, Git and GitOps pushes. |
-| `vfs_console(services?)` | Delivers to Console Next as the person (Publish › Mia-Platform Console): lockfiles, delivery, then waits (about 50 s) for the result: `state`, `version`, `review_url`, `first_environment`, `secrets_to_provide`, `registries_without_credential`. `done: false`: call again. Refused codes: `editor_only`, `quality_gate_blocked` (`blocking`), `lockfiles_failed`, `not_accepted` (Console Next does not take the sign-in: a Flow admin's setting). |
+| `vfs_console(services?)` | Delivers to Console Next as the person (Publish › Mia-Platform Console): lockfiles, delivery, then waits (about 50 s) for the result: `state`, `version`, `review_url`, `first_environment`, `secrets_to_provide`, `registries_without_credential`. `done: false`: call again. Refused codes: `editor_only`, `quality_gate_blocked` (`blocking`), `lockfiles_failed`, `not_accepted` (Console Next does not take the sign-in: a Mia-Platform admin's setting). |
 | `vfs_publish_info (view: console)` | The project in Console Next: `state`, environments (version, status, health, pending approval), the last releases, `approvals_waiting`. `delivered: false` before the first delivery. |
 | `vfs_console (action: promote)(version, environment, reason?)` | Deploys a version to an environment (`reason` is the release title). `waiting_for_approval` with `approval_id` and `required` when it waits. |
 | `vfs_console (action: approve \| reject)(approval_id, reason)` | Decides an approval of this project's Console Next Project (`reason` needed to reject). `forbidden`: Console Next does not let this person decide it. |
@@ -221,33 +221,33 @@ by Console Next's permissions.
 
 ## FinOps: what the project costs
 
-One read tool, viewers too; a plan that hides the FinOps tab hides it. The same numbers as Flow's FinOps tab, from the
-prices and assumptions the person's Flow admin set. Every figure is an **estimate** except what each service uses in Flow
+One read tool, viewers too; a plan that hides the FinOps tab hides it. The same numbers as Mia-Platform's FinOps tab, from the
+prices and assumptions the person's Mia-Platform admin set. Every figure is an **estimate** except what each service uses in Mia-Platform
 now (measured); say so when you quote one, with the currency the answer gives.
 
 | Call | What it answers |
 |---|---|
 | `vfs_finops` | The summary: credits an hour and for the period while what runs now keeps running (with the plan's credit rates; none when billing is off), AI (not measured per project yet), the production estimate and its cost per 1,000 requests. |
-| `vfs_finops (view: services)` | Per service: CPU and memory now, its credits; its size, replicas and cost in production, sized from its usage in Flow or the default size when it is not running. |
+| `vfs_finops (view: services)` | Per service: CPU and memory now, its credits; its size, replicas and cost in production, sized from its usage in Mia-Platform or the default size when it is not running. |
 | `vfs_finops (view: production)` | The estimate's components (services, one managed datastore per store, network, the app's own AI calls), by category, the What if scenarios (today, launch, big) and the assumptions behind them. |
 | `vfs_finops (view: ai)` | What is known of AI costs: per project nothing yet; the app's own AI calls in production when given `ai_calls_per_request` and `ai_price_per_call` (nothing is assumed). |
 
 Choices, each optional (the admin's defaults otherwise): `period` (`hour`, `day`, `week`, `month` (default), `year`),
 `runtime` (`kubernetes`, `cloudrun`, `fargate`), `region`, `scenario`, `requests_per_day`, `min_replicas`, `max_replicas`,
-`busy_hours`, `hours_per_day` (how long the services run in Flow each day, 8 by default). Compare runtimes or traffic by
+`busy_hours`, `hours_per_day` (how long the services run in Mia-Platform each day, 8 by default). Compare runtimes or traffic by
 calling it again with another choice; never compute a cost yourself.
 
 ## Messages and your sandbox
 
-- `vfs_messages (action: send)(to="everyone" | <member email>, text, path?, line?)`: a message in Flow's Messages from the person
+- `vfs_messages (action: send)(to="everyone" | <member email>, text, path?, line?)`: a message in Mia-Platform's Messages from the person
   you act for, shown as "<your tool> for <person>"; at most 2000 characters; a direct message and `@name` mentions notify.
   Viewers too. Not for AI agents (`vfs_notes (action: leave)`).
 - `sandbox_manage(action="status" | "restart" | "sleep" | "clear_caches" | "kg_reset" | "kg_off")`: the person's own
   sandbox, when they ask; a few of each an hour; restart, sleep and the `kg_*` restarts cut your connection (the next call
   reconnects). `kg_reset` sets every Knowledge Graph index aside (reindex from the tab), `kg_off` starts without it. No delete: the person does it in
-  Flow › Settings › Sandbox.
+  Mia-Platform › Settings › Sandbox.
 
-## Links to Flow
+## Links to Mia-Platform
 
 `flow_url` in the answers, or `sandbox_open_project(action="flow", tab)` with `tab` = `data`, `api`, `mcp`, `traces` (+ `trace`),
-`finops`, `quality`, `config`, `mail`, `terminal`, `changes`, `activity`, `sessions`. The person needs access to Flow itself to open them.
+`finops`, `quality`, `config`, `mail`, `terminal`, `changes`, `activity`, `sessions`. The person needs access to Mia-Platform itself to open them.

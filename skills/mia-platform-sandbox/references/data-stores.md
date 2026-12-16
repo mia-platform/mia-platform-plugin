@@ -1,4 +1,4 @@
-# Data stores in the Flow preview
+# Data stores in the Mia-Platform preview
 
 The preview runner provides these stores. A store is provisioned when the project needs it: add its driver to the service's
 dependency manifest, or write its init files. The runner starts it, gives the project its own slice, injects the connection as
@@ -29,7 +29,7 @@ Paths are relative to the service folder, e.g. `services/backend/db/init/001_sch
   - neo4j: `nodes[{label, unique[], indexes[[...]]}]` plus optional `seed`.
 - `vfs_scaffold(what="storage", service=..., buckets=[{name, versioning}])` declares S3 buckets.
 - Kafka: declare every topic in `kafka/topics.json` and send to `KAFKA_TOPIC_<NAME>`. A topic created on first send (auto-creation)
-  makes that first send fail ("This server does not host this topic-partition") and does not show in Flow's Data tab.
+  makes that first send fail ("This server does not host this topic-partition") and does not show in Mia-Platform's Data tab.
 - pgvector: a pgvector client (`pgvector`, `langchain-postgres`) or `vector(n)` / `CREATE EXTENSION vector` in `db/init` gets the
   extension in the project's PostgreSQL database before its init scripts.
 - Init files run on every start, so keep them idempotent. To change a schema, add a new numbered file (`003_add_isbn.sql`) with
@@ -42,4 +42,4 @@ Paths are relative to the service folder, e.g. `services/backend/db/init/001_sch
 Data stores declared in a service's compose file, or run as an image / Dockerfile service (mongo, postgres,
 mysql/mariadb, redis/valkey, neo4j, kafka/redpanda, minio), show in Data under "In Docker" and in `vfs_data`
 under `docker` (id `d-…`, status running / stopped / docker-off / not-run, never credentials). The data tools take
-`docker: "d-…"`; writes, undo and restore points work as for Flow's own stores. They need Docker on in the sandbox.
+`docker: "d-…"`; writes, undo and restore points work as for Mia-Platform's own stores. They need Docker on in the sandbox.

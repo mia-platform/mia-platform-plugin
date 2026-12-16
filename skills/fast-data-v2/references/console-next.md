@@ -1,6 +1,6 @@
 # Deliver a Fast Data v2 pipeline to Console Next
 
-Publish → **Mia-Platform Console** (shown when Flow is connected to Console Next) sends the project (its
+Publish → **Mia-Platform Console** (shown when Mia-Platform is connected to Console Next) sends the project (its
 files and the app configuration: variables, secret names, jobs) to Console Next. Console Next registers a
 Project (System), generates a Helm chart (`mia-app`) per Component, waits for the person's hand-off review,
 then deploys to the dev Environment. Run the Quality checks first (`vfs_quality_run(before_publish=true)`).
@@ -37,7 +37,7 @@ What else it carries:
 - **Private images**: an image from a private registry (anything but Docker Hub, ghcr.io, quay.io, …) gets the
   pull Secret `registry-<host>`, written at every deploy from the **OCI registry Credential** of that host.
 
-Every Component, mount, volume, Secret and rewrite is listed in Flow's Publish result and in the hand-off
+Every Component, mount, volume, Secret and rewrite is listed in Mia-Platform's Publish result and in the hand-off
 review; anything left out is a warning there, never dropped silently.
 
 ## Before Publish
@@ -55,7 +55,7 @@ review; anything left out is a warning there, never dropped silently.
    what was left out.
 2. Accept and deploy to dev; follow pods and logs on the Environment page. The `topics` and `mongo-init` Jobs
    run after install; a workload that cannot reach Kafka or MongoDB logs it and restarts.
-3. Flow shows where the delivery stands after Publish (and on the project's Home).
+3. Mia-Platform shows where the delivery stands after Publish (and on the project's Home).
 
 ## Remaining limits (decision 29 and the stack)
 
@@ -64,7 +64,7 @@ review; anything left out is a warning there, never dropped silently.
   and indexes there). More than one replica of a data store is not supported.
 - Not delivered: a compose file that builds an image, `secrets:` / `configs:`, `extends`, `profiles`, binary or
   too big files, paths outside the project, the Docker socket, `privileged`, `network_mode`, secret-looking
-  variables that are not a data store's password, Flow's secrets of the stack folder (its variables only feed
+  variables that are not a data store's password, Mia-Platform's secrets of the stack folder (its variables only feed
   `${VAR}` interpolation).
 - A password inside a JSON/YAML config file, or on a store's command line, is warned about, not moved.
 - The Fast Data Control Plane (pause/resume, initial load) and its RBAC are not part of the stack.

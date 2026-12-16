@@ -1,6 +1,6 @@
 # Lanes: parallel work on a project's services
 
-Part of the Mia-Platform Flow rules, read when the task needs it.
+Part of the Mia-Platform rules, read when the task needs it.
 
 ## What a lane is
 
@@ -21,7 +21,7 @@ States: `active` (being worked on) → `merging` (in the queue) → `merged` (it
 - In a lane folder, **edit only inside the lane's service folders**. Everything else (the symlinked services, the main
   clones, other lanes' folders) is outside the lane: read it, never change it. If the task needs another service, say
   so and offer `/flow lane add <svc>` (or `mia-flow lane start <name> --service <svc>`): the person adds it.
-- The lane's sync sends your edits to Flow's branch `lane/<name>`. Never `git push` to Flow's `main`, never merge into
+- The lane's sync sends your edits to Mia-Platform's branch `lane/<name>`. Never `git push` to Mia-Platform's `main`, never merge into
   `main` yourself, never `git pull origin main` into the lane branch (that would send `main`'s files as lane changes):
   `main` comes in only through `mia-flow lane update`.
 - Check the lane: `mia-flow lane status -o json --dir <lane folder>` (per service `ahead` / `behind` main, overlaps
@@ -47,12 +47,12 @@ Merge, publish, finish and abandon change shared state: run them only when the p
 
 ## In Claude Code (the plugin's mod)
 
-The Mia Flow pane (`/flow`) shows the lane beside the sync: `lane fix-login · active · svc1, svc2`, ahead / behind per
+The Mia Mia-Platform pane (`/flow`) shows the lane beside the sync: `lane fix-login · active · svc1, svc2`, ahead / behind per
 service, overlaps, the preview and its URLs, the queue or the last merge result, the last lane events, and the buttons
 Preview / Stop preview, Update from main, Merge, Publish, Finish. In the main folder it lists the lanes and has Start
 lane. Commands: `/flow lane`, `/flow lane start <name> <svc…>`, `/flow lane preview [stop]`, `/flow lane update`,
 `/flow lane merge`, `/flow lane publish`, `/flow lane finish`, `/flow lane add <svc>`. The mod refuses edits outside the
-lane's service folders (and Flow MCP writes to a service outside the lane).
+lane's service folders (and Mia-Platform MCP writes to a service outside the lane).
 
 ## Over MCP only (no local folder)
 

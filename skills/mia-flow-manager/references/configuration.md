@@ -148,7 +148,7 @@ Naming: commands imperative (`doPayment`), events past tense (`paymentDone`), er
 These properties accept either a string or `{ "type": "file", "path": "/path/in/container" }` (the file content is
 read at start): Mongo `connectionUri`, REST and CRUD persistency `headers`, Kafka `brokers`, REST channel `headers`, and
 the Kafka `authenticationProperties` keys listed above. In the Mia-Platform Console, plain strings may also be
-`{{ENV_NAME}}` placeholders that the Console interpolates at deploy time; outside the Console (Flow sandbox, Console
+`{{ENV_NAME}}` placeholders that the Console interpolates at deploy time; outside the Console (Mia-Platform sandbox, Console
 Next) nothing replaces them, so use literals without secrets or the file form.
 
 ## Invalid examples (from the docs' troubleshooting)

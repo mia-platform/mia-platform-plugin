@@ -10,7 +10,7 @@ Set `LOG_LEVEL=debug` on one workload to see each message.
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| `401 Unauthorized`, `pull access denied`, `manifest unknown` for `nexus.mia-platform.eu/data-fabric/*` | No registry account for nexus, or the account is the person's but not the project owner's, or a wrong tag | The owner adds a Docker / OCI registry account (Flow › Features › Connections › Your accounts, `https://nexus.mia-platform.eu`). Check the tag in the Marketplace item. Never replace the image |
+| `401 Unauthorized`, `pull access denied`, `manifest unknown` for `nexus.mia-platform.eu/data-fabric/*` | No registry account for nexus, or the account is the person's but not the project owner's, or a wrong tag | The owner adds a Docker / OCI registry account (Mia-Platform › Features › Connections › Your accounts, `https://nexus.mia-platform.eu`). Check the tag in the Marketplace item. Never replace the image |
 | "Docker is off" / `no_docker` | The plan has no "Docker in the sandbox" | Tell the person; a plan with it (or the admin) is needed |
 | Out of memory, containers killed (exit 137) | The plan's memory | Lower `mem_limit`s, drop `sp-post` (Kango can read `.aggregated`), run fewer services |
 | `topics` exits non-zero | Redpanda not ready, or a typo in a name | Its logs; it is idempotent, restart the stack |

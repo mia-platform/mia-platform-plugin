@@ -1,4 +1,4 @@
-# Swagger Aggregator: complete example for the Flow sandbox
+# Swagger Aggregator: complete example for the Mia-Platform sandbox
 
 Two variants of one service folder, `services/api-docs/`:
 - **A. URL sources**: the aggregator downloads each service's document over HTTP inside the compose. Closest to
@@ -7,7 +7,7 @@ Two variants of one service folder, `services/api-docs/`:
   Console Next as is.
 
 Image: `nexus.mia-platform.eu/core/swagger-aggregator:3.9.6` (latest in the changelog on 2025-07-25; re-check the
-changelog page). It needs a Docker/OCI connection for `nexus.mia-platform.eu` in Flow.
+changelog page). It needs a Docker/OCI connection for `nexus.mia-platform.eu` in Mia-Platform.
 
 ## Files common to both
 

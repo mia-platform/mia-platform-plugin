@@ -1,8 +1,8 @@
-description = "Build a new app in your Flow sandbox and return its preview link"
+description = "Build a new app in your Mia-Platform sandbox and return its preview link"
 prompt = """
-Build this in my Flow sandbox: {{args}}
+Build this in my Mia-Platform sandbox: {{args}}
 
-Follow the Mia-Platform Flow sandbox rules. First search the Portal for apps and pieces to reuse
+Follow the Mia-Platform sandbox rules. First search the Portal for apps and pieces to reuse
 (`vfs_portal_info` view `discover`, when listed) and propose them; go on from scratch only if nothing fits or the person says so. Create a project with a specific name and the right `stack` (`sandbox_create_project`); before writing code, add the
 requirement(s) for what was asked (`vfs_requirement (action: add)`, with acceptance criteria) and claim the one you build
 (`action: claim`); replace

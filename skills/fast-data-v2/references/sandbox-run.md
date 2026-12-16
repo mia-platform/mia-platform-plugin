@@ -1,4 +1,4 @@
-# Run a Fast Data v2 pipeline in the Flow sandbox
+# Run a Fast Data v2 pipeline in the Mia-Platform sandbox
 
 A complete, minimal end-to-end pipeline, the one of the docs' Basic Pipeline tutorial: **customers** in
 MongoDB (Mongezium) and **orders** in PostgreSQL (Debezium) become a **customer_order_view** Single View in
@@ -19,7 +19,7 @@ postgres public.orders ─Debezium─▶ orders.raw ─sp-orders─▶ orders.no
   Debezium 768m, MongoDB 640m, Postgres 256m, CRUD Service 256m, Farm Data 256m, five small Rust workloads
   ~128m each, Envoy 64m, plus the one-shot setup containers). A plan with 4 GB is tight; check
   `sandbox_status (view: processes)`.
-- **A Docker / OCI registry account for `nexus.mia-platform.eu`** (Flow › Features › Connections › Your
+- **A Docker / OCI registry account for `nexus.mia-platform.eu`** (Mia-Platform › Features › Connections › Your
   accounts, the project **owner's**; Registry URL `https://nexus.mia-platform.eu`, username + Nexus user
   token, pull only). Only the four `data-fabric/*` images need it; everything else is public. A Sandbox
   admin can also give the registry to everyone (the organization's registries).
@@ -193,7 +193,7 @@ services:
   gateway:                    # the preview's entry point; routes: skill mia-api-gateway-envoy
     image: envoyproxy/envoy:v1.36.13
     depends_on: [crud-service]
-    ports: ["8080:8080"]       # Flow moves the host port; the preview opens this service
+    ports: ["8080:8080"]       # Mia-Platform moves the host port; the preview opens this service
     mem_limit: 64m
     volumes: ["./gateway/envoy.yaml:/etc/envoy/envoy.yaml:ro"]
 
@@ -205,7 +205,7 @@ volumes:
 ```
 
 Notes: the image tags were current public tags in 2026-11 (Mongo 8.0, Postgres 17, Redpanda v25.3,
-Debezium 3.6, Envoy 1.36, CRUD Service 7.2); check them before pinning. Flow injects the OpenTelemetry
+Debezium 3.6, Envoy 1.36, CRUD Service 7.2); check them before pinning. Mia-Platform injects the OpenTelemetry
 variables into every compose service: the Fast Data workloads honour `OTEL_EXPORTER_OTLP_ENDPOINT`, so
 their spans can show in the Traces tab. The data stores show in the Data tab under "In Docker".
 

@@ -49,7 +49,7 @@ AUTH, unless the name ends in what only points at one (`_HEADER_KEY`, `_PATH`, `
 So `USER_ID_HEADER_KEY`, `LOCAL_MASTER_KEY_PATH`, `KMS_GCP_KEY_NAME`, `KMS_GCP_PRIVATE_KEY_PATH` are carried, `KEY_VAULT_NAMESPACE` and `KMS_GCP_KEY_RING` are dropped (set them in Console Next). An older Console Next also
 drops `USER_ID_HEADER_KEY` (required: set it there).
 In a compose **stack** (two or more images: the usual case, see SKILL.md section 6) `${…}` is interpolated from the folder's
-`.env` and Flow's variables of the service (not its secrets), and a data store's password repeated in `MONGODB_URL` is
+`.env` and Mia-Platform's variables of the service (not its secrets), and a data store's password repeated in `MONGODB_URL` is
 read from the generated credentials Secret. A compose file with a single image still drops values written as `${…}`.
 
 Source: https://docs.mia-platform.eu/docs/runtime-components/plugins/crud-service/configuration ,

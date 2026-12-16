@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "mia-platform-flow": {
+    "mia-platform": {
       "type": "http",
       "url": "https://next.flow.cloud.mia-platform.eu/sandbox/mcp"
     }

@@ -1,22 +1,22 @@
 {
-  "name": "mia-platform-flow",
+  "name": "mia-platform",
   "version": "0.26.0",
-  "description": "Mia-Platform Flow: build, preview and ship apps in the sandbox Flow gives you, with Flow's build rules.",
+  "description": "Build, preview and ship apps in your Mia-Platform sandbox, following Mia-Platform's build rules.",
   "author": {
     "name": "Mia-Platform",
     "url": "https://mia-platform.eu"
   },
   "homepage": "https://mia-platform.eu",
-  "repository": "https://github.com/mia-platform/mia-flow-plugin",
+  "repository": "https://github.com/mia-platform/mia-platform-plugin",
   "license": "LicenseRef-Mia-Platform-Proprietary",
   "keywords": [
     "mia-platform",
-    "flow",
     "sandbox",
     "mcp",
     "preview",
     "ai-app-builder",
     "developer-tools"
   ],
+  "displayName": "Mia-Platform",
   "skills": "./claude-skills/"
 }

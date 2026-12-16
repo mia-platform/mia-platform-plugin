@@ -1,9 +1,9 @@
 ---
 name: fast-data-v2
-description: Use when the person wants to build, run or change a Mia-Platform Fast Data v2 pipeline in their Flow sandbox or deliver it to Console Next - Fast Data, data products, single views, projections, digital twins, CDC (change data capture), Debezium, Debezium Server, Mongezium, Stream Processor, Farm Data (aggregation graph, DAG), Kango (Kafka to MongoDB), Fast Data message format (op c/r/u/d, before/after), Kafka topics and consumer groups of a pipeline, initial load / full refresh, Fast Data Control Plane, or exposing a Fast Data result through the CRUD Service and an API gateway. Covers the architecture, the config.json of each workload, a complete Docker Compose stack for the sandbox (Postgres + MongoDB sources, Redpanda, Debezium, the v2 workloads, MongoDB target, CRUD Service, Envoy), private image access (nexus.mia-platform.eu), testing with the Data and API tabs, and what Console Next can and cannot take today.
+description: Use when the person wants to build, run or change a Mia-Platform Fast Data v2 pipeline in their Mia-Platform sandbox or deliver it to Console Next - Fast Data, data products, single views, projections, digital twins, CDC (change data capture), Debezium, Debezium Server, Mongezium, Stream Processor, Farm Data (aggregation graph, DAG), Kango (Kafka to MongoDB), Fast Data message format (op c/r/u/d, before/after), Kafka topics and consumer groups of a pipeline, initial load / full refresh, Fast Data Control Plane, or exposing a Fast Data result through the CRUD Service and an API gateway. Covers the architecture, the config.json of each workload, a complete Docker Compose stack for the sandbox (Postgres + MongoDB sources, Redpanda, Debezium, the v2 workloads, MongoDB target, CRUD Service, Envoy), private image access (nexus.mia-platform.eu), testing with the Data and API tabs, and what Console Next can and cannot take today.
 ---
 
-# Fast Data v2 in a Flow sandbox
+# Fast Data v2 in a Mia-Platform sandbox
 
 Fast Data v2 turns changes in the systems of record into ready-to-read data products (Single Views) in
 near real time. Everything flows through Kafka in one message format, and four workloads (the
@@ -38,9 +38,9 @@ instances) are in [references/components.md](references/components.md) § Archit
 1. **Docker in the sandbox** (the plan's "Docker in the sandbox"; the seeded Full plan has it). The minimal
    stack uses about 3.5 GB of memory: say so if the plan is smaller (`sandbox_status (view: processes)`).
 2. **Access to `nexus.mia-platform.eu`**: the four Fast Data images (`data-fabric/*`) are private (Fast Data
-   is a licensed product). The project owner adds, in Flow › Features › Connections › Your accounts, a
+   is a licensed product). The project owner adds, in Mia-Platform › Features › Connections › Your accounts, a
    **Docker / OCI registry** account: Registry URL `https://nexus.mia-platform.eu`, username + Nexus user
-   token, read-only. Flow uses the owner's accounts when it pulls a compose app's images. Without it the
+   token, read-only. Mia-Platform uses the owner's accounts when it pulls a compose app's images. Without it the
    start fails with `401 Unauthorized` / `pull access denied`: tell the person, do not swap in other images.
    CRUD Service (`ghcr.io/mia-platform/crud-service`), Envoy, Debezium (`quay.io/debezium/*`), Redpanda, MongoDB and
    Postgres are public.
@@ -81,7 +81,7 @@ workload's `config.json`: [references/components.md](references/components.md). 
 - Farm Data's `id` is 8-16 characters, `^[A-Za-z][A-Za-z0-9_]*$`; create its `__sink_*` indexes.
 
 Write files with `vfs_write_file`; set the stack as its own app:
-`vfs_how_it_runs(action="set", service="fastdata", builder="compose:compose.yaml")` if Flow does not pick it.
+`vfs_how_it_runs(action="set", service="fastdata", builder="compose:compose.yaml")` if Mia-Platform does not pick it.
 
 ### 3. Run it
 

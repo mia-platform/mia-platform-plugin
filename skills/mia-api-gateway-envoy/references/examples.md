@@ -1,4 +1,4 @@
-# Envoy gateway examples for the Flow sandbox
+# Envoy gateway examples for the Mia-Platform sandbox
 
 All snippets extend the minimal `services/gateway/envoy.yaml` of SKILL.md. Indentation follows that file: routes go
 under `virtual_hosts[0].routes`, clusters under `static_resources.clusters`. Check a file before starting it by reading

@@ -1,11 +1,11 @@
 ---
-description: Find out why a request to your Flow sandbox app fails, from its traces, and fix it
+description: Find out why a request to your Mia-Platform sandbox app fails, from its traces, and fix it
 argument-hint: [project id] [route, correlationId or what you saw]
 ---
 
-A request to my Flow sandbox app fails or is slow. $ARGUMENTS
+A request to my Mia-Platform sandbox app fails or is slow. $ARGUMENTS
 
-Follow the Mia-Platform Flow sandbox rules. Open the project (`sandbox_list_projects` / `sandbox_open_project` if it is not
+Follow the Mia-Platform sandbox rules. Open the project (`sandbox_list_projects` / `sandbox_open_project` if it is not
 open; its tools then act on it). Find the request with `vfs_traces` (`status="failed"`, or `q=` the route or
 correlationId I gave), read it with `vfs_traces (view: get)`, and use its error in words, code location and log lines to find the
 cause in the code (`vfs_read_file`, `vfs_grep`). If it never reached its service (`target` and `logs_around` in the

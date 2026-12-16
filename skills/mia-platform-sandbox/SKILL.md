@@ -1,17 +1,17 @@
 ---
-name: flow-sandbox
-description: Use when building, changing, running or previewing an app in the sandbox Mia-Platform Flow gives the user (the mia-platform-flow MCP tools sandbox_* and vfs_*), when debugging why a request fails (traces), inspecting or changing its data, testing its API endpoints, running its quality checks before publishing, setting its environment variables, secrets or scheduled jobs, sending email from the app, choosing how a service starts or running its Docker Compose files, messaging the project's people, restarting or clearing the caches of the sandbox, or when the user mentions their sandbox, a Flow project or a preview link. Covers where code lives, which starter stacks exist, how a service runs (builders, compose files, Dockerfiles), how previews, data stores, traces, the API tester, quality checks, secrets, scheduled jobs and the mail relay work, safe data changes, links to Flow's tabs, and how to verify before saying done.
+name: mia-platform-sandbox
+description: Use when building, changing, running or previewing an app in the sandbox Mia-Platform gives the user (the mia-platform MCP tools sandbox_* and vfs_*), when debugging why a request fails (traces), inspecting or changing its data, testing its API endpoints, running its quality checks before publishing, setting its environment variables, secrets or scheduled jobs, sending email from the app, choosing how a service starts or running its Docker Compose files, messaging the project's people, restarting or clearing the caches of the sandbox, or when the user mentions their sandbox, a Mia-Platform project or a preview link. Covers where code lives, which starter stacks exist, how a service runs (builders, compose files, Dockerfiles), how previews, data stores, traces, the API tester, quality checks, secrets, scheduled jobs and the mail relay work, safe data changes, links to Mia-Platform's tabs, and how to verify before saying done.
 ---
 
-# Building in your Flow sandbox
+# Building in your Mia-Platform sandbox
 
-Mia-Platform Flow gives the user their own sandbox on Kubernetes, reached through the `mia-platform-flow` MCP server: their
+Mia-Platform gives the user their own sandbox on Kubernetes, reached through the `mia-platform` MCP server: their
 projects, a shell and live previews. Everything you build for it lives there, not on this machine. These rules are the
-same ones Flow's own code agent follows.
+same ones Mia-Platform's own code agent follows.
 
 ## Work light: fewer calls, fewer tokens
 
-Every tool call re-reads the whole conversation, and screenshots, long logs and whole files fill it fast. Flow is
+Every tool call re-reads the whole conversation, and screenshots, long logs and whole files fill it fast. Mia-Platform is
 used all day by many people: be economical by default, and spend more only when the person asks.
 
 - **Batch.** Read every file you need in ONE `vfs_read_file` with `paths: [...]`, write new files in ONE
@@ -28,7 +28,7 @@ used all day by many people: be economical by default, and spend more only when 
 - **No extra checks unasked.** After a change check `vfs_preview_status` (healthy, errors) once. Visual checks
   (screenshots), browser tests, Quality runs, rebuilds and restarts only when the person asks, before publishing, or
   when the status shows a problem they would solve.
-- **No images, charts, artifacts or web searches** in Flow work unless the person asks for them.
+- **No images, charts, artifacts or web searches** in Mia-Platform work unless the person asks for them.
 - **Two failures, then ask.** If the same step fails twice, stop and tell the person what you tried and what you need,
   instead of trying a third way.
 - **Vague request: one question** before acting, not a guess built over many calls.
@@ -66,10 +66,10 @@ and it stays on for the person's next ones. `data-changes`: `vfs_data_preview_wr
   disk with your own file tools: the preview only builds what is in the sandbox. One exception: a folder linked with
   `mia-flow sync` (it has a `.flow-sync/` folder; `mia-flow sync status` says whether a sync runs there):
   - the sync runs: code LOCALLY. Edit `services/<name>/` and `brain/` with your own tools, run local builds and tests; the
-    sync sends the changes to Flow in a second or two and rebuilds running previews. Do not use the Flow write tools
+    sync sends the changes to Mia-Platform in a second or two and rebuilds running previews. Do not use the Mia-Platform write tools
     (`vfs_write_file`, `vfs_edit`, `vfs_bash`, `vfs_file_ops`, the scaffolds) there; the read tools are fine.
   - the sync does not run: before changing code ask the person: start it (`mia-flow sync`) and code locally, or edit the
-    sandbox with the Flow tools (the local files then follow only when a sync runs). Never pick one yourself; editing the
+    sandbox with the Mia-Platform tools (the local files then follow only when a sync runs). Never pick one yourself; editing the
     sandbox while a local copy exists is the person's explicit choice, never the default.
   - a lane folder (`.flow-lanes/<name>/`, its `.flow-sync/state.json` has `"lane"`): edit only inside the lane's service
     folders, never push or merge into `main` yourself. Lanes, their commands and rules:
@@ -133,7 +133,7 @@ and it stays on for the person's next ones. `data-changes`: `vfs_data_preview_wr
   code), call `vfs_knowledge_graph(view: "context", query: <the task in words>)` (or `id` of a node) with a small
   `budget` (e.g. 4000): the code, its callers, tests, notes and warnings in one answer. `search` finds a function or route, `impact` (id) what depends on it, `map` (`detail: "summary"` first) the
   whole graph; `scope: "company"` searches the Catalog for APIs and components to reuse.
-- People tag code in `brain/knowledge-graph.json` (Flow's Knowledge Graph tab). Code tagged **`critical`** or
+- People tag code in `brain/knowledge-graph.json` (Mia-Platform's Knowledge Graph tab). Code tagged **`critical`** or
   **`do-not-touch`**: do not change it unless the person asked for exactly that change; say so and ask first. A write
   that touches it answers `kgWarning` (the nodes, their notes and the tests that call them): stop, tell the person, and
   run those tests after any change you agreed. `deprecated`: do not build new code on it.
@@ -154,14 +154,14 @@ and it stays on for the person's next ones. `data-changes`: `vfs_data_preview_wr
   (`path="brain/docs"` checks one folder).
 - Delete a whole service with `vfs_file_ops(op: "delete_service")` (first without `confirm` to see what goes), never
   `rm` of its folder: that leaves its pins, secrets and jobs behind.
-- Nothing at the project root or in other top-level folders runs: Flow runs only `services/<name>/` folders. A Docker
+- Nothing at the project root or in other top-level folders runs: Mia-Platform runs only `services/<name>/` folders. A Docker
   Compose file for the whole project is a service of its own (see "A Docker Compose app for the whole project"); a compose
   file or Dockerfile inside a service is pinned and started with `vfs_runnables` (see "How a service runs").
 
 ## Starter stacks: never hand-write boilerplate
 
-First ask which stacks this Flow runs and the person's plan allows: `sandbox_list_projects(what="stacks")` (narrow it with
-`stack` or `family`). It says, for each language, framework and datastore, whether Flow runs, previews, tests and checks it,
+First ask which stacks this Mia-Platform runs and the person's plan allows: `sandbox_list_projects(what="stacks")` (narrow it with
+`stack` or `family`). It says, for each language, framework and datastore, whether Mia-Platform runs, previews, tests and checks it,
 and whether the plan allows it; never pick one that is not allowed (say so and suggest an allowed one, or Change plan).
 
 Never write `package.json`, `vite.config`, `pom.xml`, `Cargo.toml`, `.csproj`, `requirements.txt` or an `index.html` shell
@@ -215,7 +215,7 @@ file and text work.
 - **Lockfiles:** a missing one → `vfs_quality_run (action: lockfiles)` (it starts the services that need it first); after changing versions in `package.json` →
   `vfs_quality_run (action: lockfiles)` with `refresh: true`. Never write or hand-edit a lockfile.
 - **A custom start** (e.g. `make dev`): choose it with `vfs_how_it_runs` (see "How a service runs"), which writes
-  `services/<name>/.flow/service.json` the way Flow's Apps tab does; without it the preview detects the stack. Never write `PORT=` in a `.env`: the preview injects `PORT`; read `process.env.PORT` (or the stack's equivalent).
+  `services/<name>/.flow/service.json` the way Mia-Platform's Apps tab does; without it the preview detects the stack. Never write `PORT=` in a `.env`: the preview injects `PORT`; read `process.env.PORT` (or the stack's equivalent).
 
 ## More than one service
 
@@ -258,14 +258,14 @@ prefixed with `KAFKA_GROUP_PREFIX`). Details: [references/data-stores.md](refere
 When the app needs its own accounts, call `vfs_scaffold_auth` (backend service, optional frontend service, roles). It
 adds a reviewed module: users, roles and sessions tables, `/auth/*` routes, login / sign-up / users-admin pages, and
 `requireUser` / `requireRole` for the app's routes. Never hand-write login, password hashing or session code. These
-users belong to the app and have nothing to do with who can open the project in Flow: visitors pass Flow's sign-in or a
+users belong to the app and have nothing to do with who can open the project in Mia-Platform: visitors pass Mia-Platform's sign-in or a
 share link first, then log in to the app.
 
-Never send the browser to Flow's sign-in from the app's code: no link or redirect to `/bff/login`, and never a relative
+Never send the browser to Mia-Platform's sign-in from the app's code: no link or redirect to `/bff/login`, and never a relative
 `bff/login` or `login?redirect_uri=…`. In the preview a relative sign-in URL lands under the app's own preview address
-(`…/proxy/bff/login`), which loads the app again and redirects again until the browser fails (HTTP 431); Flow's gateway
-stops it with a "keeps redirecting to its sign-in" page. Flow has already signed the person in before the preview loads.
-For "accounts come from Flow", the backend reads `x-mia-subject` / `x-mia-email`, which Flow's gateway sets for a
+(`…/proxy/bff/login`), which loads the app again and redirects again until the browser fails (HTTP 431); Mia-Platform's gateway
+stops it with a "keeps redirecting to its sign-in" page. Mia-Platform has already signed the person in before the preview loads.
+For "accounts come from Mia-Platform", the backend reads `x-mia-subject` / `x-mia-email`, which Mia-Platform's gateway sets for a
 signed-in member in the preview; a preview-link visitor and the published app have none, so "no header" means a
 visitor (read-only, or the app's own sign-in), never a reason to redirect. A sign-in screen shows in place, or at most
 one redirect per page load to the app's own route.
@@ -288,19 +288,19 @@ one redirect per page load to the app's own route.
    how it starts with `vfs_how_it_runs` (list, then set), never a placeholder `package.json`.
    Logs show the lines since the last start (earlier failed builds left out, `logs_window` says how many): `since: 'all'`
    (or `last_build`, an ISO time) and `tail` only when you need more. A failed page answers its status and title
-   (`kind: flow_placeholder` with `state` is Flow's own page, not the app); `vfs_preview_status` with `include_body: true`
+   (`kind: flow_placeholder` with `state` is Mia-Platform's own page, not the app); `vfs_preview_status` with `include_body: true`
    only when the title is not enough.
 6. State the preview link plainly. When `vfs_get_preview_url` also returns `share_url`, give the person that one: it opens
-   without signing in to Flow until `share_expires_at` (anyone with the link can view it), so it works for someone who uses
-   only this AI tool. `preview_url` opens only for a person signed in to Flow in their browser.
+   without signing in to Mia-Platform until `share_expires_at` (anyone with the link can view it), so it works for someone who uses
+   only this AI tool. `preview_url` opens only for a person signed in to Mia-Platform in their browser.
    Pass `allow_start: true` only when the person explicitly asks for a link that lets visitors start the app when it is
    down (it uses their sandbox hours); then say so (`share_allows_start`).
 7. App code never calls its own server at a root-absolute URL (`fetch('/api/books')`, `src="/logo.png"`): it skips the
    preview's path prefix (`/api/preview/<project>/services/<svc>/proxy/`) and 404s. Use the base path
    (`import.meta.env.BASE_URL`, the starter's `api()`) or a relative URL (`api/books`).
 8. For an Expo (React Native) service the answer can also carry `expo_go_url` (until `expo_go_expires_at`): give it to the
-   person to open the app on a phone with Expo Go (or scan the QR code in Flow's Preview, "Open on your phone"). Anyone
-   with the link can open the app until it expires or is revoked in Flow. It is there only when this Flow's admin set up
+   person to open the app on a phone with Expo Go (or scan the QR code in Mia-Platform's Preview, "Open on your phone"). Anyone
+   with the link can open the app until it expires or is revoked in Mia-Platform. It is there only when this Mia-Platform's admin set up
    an Expo Go domain; without it, say the app can be tried on the web preview or built for a phone (`vfs_device_build`).
 9. After code changes, make sure the new code runs before testing it (`vfs_api_send`, visual checks): `vfs_preview_status`
    answers `build.commit` and `stale: true` ("running code is older than the latest commit") when it does not. Then
@@ -321,7 +321,7 @@ from the code:
    `state`, `reason`) say which service and why, and `logs_around` has that service's output: start or fix that service
    first (`vfs_preview_status (view: logs)`, `vfs_preview_control`).
 3. Reproduce and confirm with `vfs_api_send` (below), then check `vfs_traces` again.
-4. Give the person the result's `flow_url`: it opens that request in Flow's Traces tab.
+4. Give the person the result's `flow_url`: it opens that request in Mia-Platform's Traces tab.
 
 Tracing off (`enabled: false`): fall back to `vfs_preview_status (view: logs)`. Details: [references/project-tabs.md](references/project-tabs.md).
 
@@ -341,7 +341,7 @@ Tracing off (`enabled: false`): fall back to `vfs_preview_status (view: logs)`. 
 ## GitHub and GitLab
 
 Issues, PRs/MRs, releases and CI runs: `vfs_git_host` with `argv` such as `["issue","list"]`, using the person's connected
-account (`vfs_git_read (view: accounts)`; they connect one in Flow › Connections). `api` is GET only. Never ask for or paste a token.
+account (`vfs_git_read (view: accounts)`; they connect one in Mia-Platform › Connections). `api` is GET only. Never ask for or paste a token.
 
 ## Test an endpoint as a user would
 
@@ -361,7 +361,7 @@ checks and compliance wording: [references/quality.md](references/quality.md).
 ## Requirements first: write them before coding, claim before working
 
 The backlog and board are in `brain/requirements.md` (never edit it by hand): `vfs_requirements` reads,
-`vfs_requirement` changes. They are how you, the person, Flow's own agent and every other AI agent or subagent on the
+`vfs_requirement` changes. They are how you, the person, Mia-Platform's own agent and every other AI agent or subagent on the
 project know who does what.
 
 - **Before writing any code, there is a requirement for it.** Find the item the work belongs to
@@ -392,7 +392,7 @@ The board's rules, `claimWarning`, traces of an item, splitting work between age
 
 ## Hand the person a link to the right view
 
-Tools for the Data, Traces, API and Quality tabs answer `flow_url`: a link that opens that tab of the project in Flow (Traces on
+Tools for the Data, Traces, API and Quality tabs answer `flow_url`: a link that opens that tab of the project in Mia-Platform (Traces on
 the request). `sandbox_open_project(action: "flow", tab)` gives one for any tab (`data`, `api`, `mcp`, `traces` with `trace`,
 `finops`, `quality`, `config`, `mail` (the External Services tab, Mail first), `terminal`, `changes`, `activity`,
 `sessions`); `action: "file"` (service, file, line) links to a line of code. When you report a finding, give that link with it, e.g. "the failing request:
@@ -407,7 +407,7 @@ the request). `sandbox_open_project(action: "flow", tab)` gives one for any tab 
 - On a project shared with you as viewer you cannot write: `vfs_suggest_change(path, content, message)` proposes the
   change for an editor to accept; `vfs_suggest_change (action: list)` shows the pending ones.
 - **Telling a colleague something** (it is ready, it broke, look at this line): `vfs_messages (action: send)(to, text, path?, line?)`,
-  `to` = `"everyone"` (the project's room in Flow's Messages) or one member's email; `@name` in the text notifies them. It is
+  `to` = `"everyone"` (the project's room in Mia-Platform's Messages) or one member's email; `@name` in the text notifies them. It is
   sent as the person you act for, marked "<your tool> for <person>", and a viewer may send it too. Send only what the
   person asked you to say, or confirm the text first. Notes for other AI agents stay `vfs_notes (action: leave)(to="agents", …)`.
   `vfs_messages` (action `read`, the default) shows the conversations and what is new since the person left.
@@ -428,11 +428,11 @@ The user's plan limits CPU, memory, disk, running services and active hours per 
 - When a tool says a limit is reached (e.g. `limit_running_services` from `vfs_get_preview_url`), or a result ends with a
   line `Sandbox: …`, call `sandbox_status` to see what is used and what is running.
 - Stop services you no longer need with `vfs_preview_control (action: stop)` (`service`, `project`; it names them in its error), then retry.
-  A stopped service stays stopped: opening the project or its Preview in Flow does not start it again (only after the
+  A stopped service stays stopped: opening the project or its Preview in Mia-Platform does not start it again (only after the
   sandbox slept and woke up). Start it with `vfs_get_preview_url` or `vfs_preview_control` when it is needed.
   Never stop a service the user is still using without asking.
 - `sandbox_status (view: processes)` is the task manager: every running service and datastore with CPU, memory and uptime,
-  and `memory` by item (Flow's own work: Knowledge Graph indexing, Quality checks, builds; each app; datastores; Docker), so you can
+  and `memory` by item (Mia-Platform's own work: Knowledge Graph indexing, Quality checks, builds; each app; datastores; Docker), so you can
   see what to stop (`vfs_preview_control (action: stop)`) or restart (`vfs_preview_control`). `sandbox_status (view: stats)` shows usage over time (active
   hours per day, disk per store, recent events such as "limit hit").
 - Tell the user what you saw and what you stopped. For disk or hours, suggest deleting old projects; when they need more,
@@ -446,7 +446,7 @@ again, files and data kept: for a sandbox that is stuck); `sleep` (put it to sle
 and clears their build caches, never code or data: for builds that keep failing on stale files); `kg_reset` / `kg_off`
 (restart with the Knowledge Graph index set aside / off: for a graph that is broken or keeps the sandbox restarting). A restart or a sleep cuts
 your own connection to the sandbox: say so, wait a moment, then your next call reconnects (and wakes it). Each action is
-limited to a few an hour. **Deleting the sandbox is never yours to do:** no tool does it; the person does it in Flow ›
+limited to a few an hour. **Deleting the sandbox is never yours to do:** no tool does it; the person does it in Mia-Platform ›
 Settings › Sandbox.
 
 ## When a call fails or waits: read `code`, `ran`, `retry_after_seconds`
@@ -457,12 +457,12 @@ Every failed or waiting result says what happened (`code`), whether the call ran
 | `code` | what it means | what to do |
 | --- | --- | --- |
 | `sandbox_sleeping`, `sandbox_starting`, `sandbox_restarting` | the sandbox is waking or restarting | tell the person, wait `retry_after_seconds`, call again |
-| `flow_updating` | Flow is being updated (a release, a gateway restart) | wait `retry_after_seconds`, call again |
+| `flow_updating` | Mia-Platform is being updated (a release, a gateway restart) | wait `retry_after_seconds`, call again |
 | `pod_unreachable` | the sandbox did not answer (connection refused) | wait, call again; `sandbox_status` if it repeats |
 | `connection_lost`, `timeout`, `upstream_unavailable` | the answer was lost or the sandbox failed mid-call | see `ran` |
 | `rate_limited` | too many calls this minute | wait `retry_after_seconds` |
 | `sandbox_blocked` (`retry_after_seconds` null) | the plan or the cluster refuses the start | tell the person their next step; do not retry until they did it |
-| `gateway_error` | Flow's gateway failed | wait, call again; offer `sandbox_report_problem` if it repeats |
+| `gateway_error` | Mia-Platform's gateway failed | wait, call again; offer `sandbox_report_problem` if it repeats |
 | `idempotency_mismatch` (409) | that `idempotency_key` was used with other arguments | use a new key for a different change |
 
 - **`ran: false`**: the call was not run, nothing is lost: call it again as it is (a write included).
@@ -470,14 +470,14 @@ Every failed or waiting result says what happened (`code`), whether the call ran
   `vfs_edit`, `vfs_file_ops`): any unique string per change, e.g. `add-login-form-1`. Send the same call again with the same
   key: if the first one ran you get its result (`idempotent_replay`), nothing is written twice; with no key, check first
   (`vfs_history`, read the file) before writing again.
-- `sandbox_status` answers even when the sandbox does not: `pod_answered: false` means the facts come from Flow's control
+- `sandbox_status` answers even when the sandbox does not: `pod_answered: false` means the facts come from Mia-Platform's control
   plane (the pod's phase, its containers' restarts, the last events, the last failed call): read them to the person.
 
-## Problems of Flow itself
+## Problems of Mia-Platform itself
 
-When something fails because of Flow or the sandbox and not because of the user's code (the sandbox or a preview will not
-start, Flow tools answer with server errors, a Flow feature misbehaves), and `sandbox_report_problem` is listed, offer to
-report it to the Flow team. Show the user the title, the summary and the evidence you would send, and call
+When something fails because of Mia-Platform or the sandbox and not because of the user's code (the sandbox or a preview will not
+start, Mia-Platform tools answer with server errors, a Mia-Platform feature misbehaves), and `sandbox_report_problem` is listed, offer to
+report it to the Mia-Platform team. Show the user the title, the summary and the evidence you would send, and call
 `sandbox_report_problem(title, summary, category, evidence)` only after they agree. Never put secrets, tokens, passwords
 or customer data in it. Tell the user the issue key and link it returns. Do not file the same problem twice.
 
@@ -505,7 +505,7 @@ Not needed in most sessions; find them by name when the person asks:
 | Tool | For |
 |---|---|
 | `sandbox_share_project` | Add or remove a member (viewer, editor) by email, list members |
-| `sandbox_preview_link` | A public preview link for people without a Flow account (create, revoke) |
+| `sandbox_preview_link` | A public preview link for people without a Mia-Platform account (create, revoke) |
 | `sandbox_workspace`, `sandbox_workspace_brain` | Workspaces that group projects and their members; the brain files they share |
 | `vfs_global_brain` | The person's own notes and preferences across every project |
 | `vfs_import` | Clone a Git repository or unpack an archive into the project |

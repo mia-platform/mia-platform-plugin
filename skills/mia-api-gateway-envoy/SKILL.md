@@ -1,9 +1,9 @@
 ---
 name: mia-api-gateway-envoy
-description: Load when the person wants Mia-Platform's Envoy API Gateway (api-gateway-envoy, "Envoy gateway", envoyproxy/envoy, envoy.yaml, listeners/clusters/routes, ext_authz with the Authorization Service, jwt_authn, Console advanced files listeners.yaml / clusters.yaml / endpoints.yaml / patches.yaml) in a Flow sandbox, or asks to replace the NGINX API Gateway, debug "no healthy upstream" / 404 route not found, or publish an Envoy gateway to Console Next.
+description: Load when the person wants Mia-Platform's Envoy API Gateway (api-gateway-envoy, "Envoy gateway", envoyproxy/envoy, envoy.yaml, listeners/clusters/routes, ext_authz with the Authorization Service, jwt_authn, Console advanced files listeners.yaml / clusters.yaml / endpoints.yaml / patches.yaml) in a Mia-Platform sandbox, or asks to replace the NGINX API Gateway, debug "no healthy upstream" / 404 route not found, or publish an Envoy gateway to Console Next.
 ---
 
-# Mia-Platform Envoy API Gateway in a Flow sandbox
+# Mia-Platform Envoy API Gateway in a Mia-Platform sandbox
 
 ## 1. What it is, when to use it
 
@@ -24,7 +24,7 @@ description: Load when the person wants Mia-Platform's Envoy API Gateway (api-ga
 **The image.** Mia does not ship its own Envoy build. The Marketplace item runs the upstream image
 `envoyproxy/envoy:<version>` (on Mia's clusters through the Nexus pull-through cache
 `nexus.mia-platform.eu/cache/envoyproxy/envoy`). In the sandbox use Docker Hub directly: **`envoyproxy/envoy:v1.36.13`**
-(public, no account). Mia's own Flow and Console Next charts run the v1.36 line (`v1.36.2`); take the newest
+(public, no account). Mia-Platform's own charts run the v1.36 line (`v1.36.2`); take the newest
 `v1.36.x` patch from https://hub.docker.com/r/envoyproxy/envoy/tags. Never `latest`, never a `dev-` tag. The image starts
 `envoy -c /etc/envoy/envoy.yaml` by default, so mounting that one file is enough.
 
@@ -153,7 +153,7 @@ The admin listens on the container's loopback only: never `0.0.0.0` with a publi
 dump the whole config). A CRUD Service upstream, an Authorization Service in the stack, and a temporary admin route for
 debugging: [references/examples.md](references/examples.md).
 
-## 4. Run it in the Flow sandbox
+## 4. Run it in the Mia-Platform sandbox
 
 1. Needs the plan's "Docker in the sandbox". The gateway is a service of its own: `services/gateway/` with
    `compose.yaml` and `envoy.yaml` (never at the project root, never in `brain/`).
@@ -162,13 +162,13 @@ debugging: [references/examples.md](references/examples.md).
 3. The preview opens the compose service that publishes a host port: here `envoy` on 8080. If another one also publishes
    a port, choose it: `vfs_runnables(action="set_entry", entry={service: "envoy", port: 8080})`.
 4. Upstreams go in the **same** compose file and are addressed by their compose name (`echo:5678`,
-   `crud-service:3000`). Put their stores (MongoDB `mongo:8.0`, Redis) there too; Flow shows them in Data › In Docker.
+   `crud-service:3000`). Put their stores (MongoDB `mongo:8.0`, Redis) there too; Mia-Platform shows them in Data › In Docker.
 5. Config files: one bind mount per file (`./envoy.yaml:/etc/envoy/envoy.yaml:ro`, `./lua/my-lib.lua:/etc/lua/lib/my-lib.lua:ro`).
    Console Next delivers file and folder mounts as ConfigMaps.
 6. Registry: `envoyproxy/envoy` and `hashicorp/http-echo` are public on Docker Hub. Mia images on
    `nexus.mia-platform.eu/core/...` (Authorization Service, CRUD Service from Nexus) answer 401 without an account: the
    person adds a Docker/OCI connection for host `nexus.mia-platform.eu` with their Mia-Platform customer credentials
-   (Flow › Features › Connections; in a shared project the owner's). The CRUD Service is also public at
+   (Mia-Platform › Features › Connections; in a shared project the owner's). The CRUD Service is also public at
    `ghcr.io/mia-platform/crud-service:7.2.5`.
 7. Secrets (a JWT sign key, a Redis password) never as compose literals: `vfs_env_set(service="gateway", name, value,
    secret=true)` and `${NAME}` in compose (`environment:` of the service that reads it; Envoy itself reads no env vars).
@@ -224,7 +224,7 @@ debugging: [references/examples.md](references/examples.md).
 | Envoy exits at start: `unknown field`, `Unable to parse JSON as proto` | A key at the wrong level or a typo; `authorization_response` is a sibling of `authorization_request` under `http_service`. |
 | `envoy.api.v2...` / `deprecated v2 API` | Only v3 type URLs work; rewrite `@type` with `.v3.`. |
 | `router` filter not last / filters ignored | `envoy.filters.http.router` must be the last HTTP filter. |
-| Works in Flow, 503 after Publish | Cluster addresses are compose names; in Kubernetes they must be Service names and ports. |
+| Works in Mia-Platform, 503 after Publish | Cluster addresses are compose names; in Kubernetes they must be Service names and ports. |
 
 Source: https://docs.mia-platform.eu/docs/runtime-components/plugins/envoy-api-gateway/overview ,
 https://docs.mia-platform.eu/docs/runtime-components/plugins/envoy-api-gateway/filters ,

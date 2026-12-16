@@ -1,10 +1,10 @@
 # Requirements: the board and claims
 
-Part of the Mia-Platform Flow rules, read when the task needs it.
+Part of the Mia-Platform rules, read when the task needs it.
 
 ## Requirements first: write them before coding, claim before working
 
-The project's backlog and board live in `brain/requirements.md` (Flow's Requirements tab). Items are `R-n`, of type
+The project's backlog and board live in `brain/requirements.md` (Mia-Platform's Requirements tab). Items are `R-n`, of type
 requirement, bug or suggestion; some come from the app's users through the Portal.
 
 - **Requirements before code.** No code is written without an item it belongs to: find it, or add it (`action: add`)
@@ -39,7 +39,7 @@ requirement, bug or suggestion; some come from the app's users through the Porta
 
 ## Working with other agents and subagents
 
-Several AI agents can work on one project at the same time: Flow's own code agent, the person's AI tools (Claude Code,
+Several AI agents can work on one project at the same time: Mia-Platform's own code agent, the person's AI tools (Claude Code,
 Cursor, Codex, Kiro…), and subagents an agent starts. Requirements and claims are how they stay out of each other's way.
 
 1. **Plan as requirements.** Before splitting work, write one item per piece (`action: add`), each small enough for one

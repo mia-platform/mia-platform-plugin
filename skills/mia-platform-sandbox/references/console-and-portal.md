@@ -1,6 +1,6 @@
 # Reuse, the Portal and delivering to Console Next
 
-Part of the Mia-Platform Flow rules, read when the task needs it.
+Part of the Mia-Platform rules, read when the task needs it.
 
 ## Reuse before building
 
@@ -8,16 +8,16 @@ Before building something new — a CRUD, sign-in, a catalogue, a dashboard, a b
 the Console Next Portal for apps other teams already run: `vfs_portal_info (view: discover)(query)` with what is to be
 built in a few words (`category`, `kind` flow|classic|api|data|ui, `status`, `page` narrow it). It answers the apps the
 person may see, best match first, each with its reusable pieces (`components`: APIs, data, UI blocks, with `access`
-`copy` or `request`) and whether it is a Flow app that can be remixed or joined. `vfs_portal_info (view: app)(app)` reads
+`copy` or `request`) and whether it is a Mia-Platform app that can be remixed or joined. `vfs_portal_info (view: app)(app)` reads
 one: what each piece gives and how to reuse it, `reuse_options`, `flow` (`project`, `flow_url`, `you_can_see_it`), its
 links, `portal_url` and `compose_url`.
 
 - **Propose, do not act.** Tell the person what fits and let them choose: build on a piece (call the API, read the data,
-  copy the UI block), remix a Flow app (`sandbox_create_project` with `remix_of` = its `flow.project`, only when
+  copy the UI block), remix a Mia-Platform app (`sandbox_create_project` with `remix_of` = its `flow.project`, only when
   `you_can_see_it`), join its team to improve it instead of making another, or use it as it is (`open_url`). Build from
   scratch only when nothing fits, and say the Portal had nothing.
 - A piece with `access: request` needs its owners' permission: with the person's OK (and their words), send it with
-  `vfs_portal (action: ask_owners)(app, purpose: access, component, text)`; `purpose: join` asks to join a Flow app's team.
+  `vfs_portal (action: ask_owners)(app, purpose: access, component, text)`; `purpose: join` asks to join a Mia-Platform app's team.
   Never remix, ask for access or write to owners without the person's go-ahead. Compose (`compose_url`) does the same in
   the Portal for people.
 - A `copy` piece needs no request: copy it. For an API or data piece with `access: request`, use

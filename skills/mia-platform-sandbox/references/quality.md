@@ -1,6 +1,6 @@
 # Quality checks before publishing
 
-Part of the Mia-Platform Flow rules, read when the task needs it.
+Part of the Mia-Platform rules, read when the task needs it.
 
 ## Check quality before publishing
 
@@ -27,21 +27,21 @@ known vulnerabilities, licences, SBOM) and clear what blocks the release gate:
   `vfs_quality_settings(action="add_ignore", summary, ignore={what, reason, until})`: their reason, and an end date (within a
   year) after which the finding comes back. Never ignore a live secret: remove it and have it rotated.
 - **Publishing past a blocked gate is the owner's decision, not yours.** No tool does it: tell the person what still blocks
-  and that the project owner can override it in Flow's Quality tab, with a written reason (give the `flow_url`).
-- **A missing check is a gap, never a pass.** A service with code and no tests, tests Flow cannot run, no coverage
+  and that the project owner can override it in Mia-Platform's Quality tab, with a written reason (give the `flow_url`).
+- **A missing check is a gap, never a pass.** A service with code and no tests, tests Mia-Platform cannot run, no coverage
   report, no linter or lockfile is listed under `missing` in `vfs_quality (view: status)` / `vfs_quality`; the score
   never reaches 100% with one, and a tests or coverage gap blocks Publish when that rule is on. Close it by adding what is
   missing (write tests, produce a coverage report, add the linter or the lockfile). **A waiver is the person's decision:**
-  only they waive a gap, with a reason, in Flow's Quality settings; never write `waive:` in `.flow/quality.yaml` yourself
+  only they waive a gap, with a reason, in Mia-Platform's Quality settings; never write `waive:` in `.flow/quality.yaml` yourself
   and never call a gap passing.
 - Change what runs when or what blocks (`vfs_quality_settings(action="set", …)`) only when the person asks.
 - **Dependencies:** check a package before adding it (package info, see "Packages" in the main rules). A `licence-mismatch` finding is a
   package whose files carry another licence than it declares; when that licence is not on the allow list it blocks like a
   licence not allowed: replace the package, or ask the person whether their company accepts that licence.
 - **Compliance is evidence, not certification.** The compliance mapping (`vfs_quality(view="results", check="compliance")`) shows
-  which OWASP ASVS and ISO/IEC 27001 controls Flow's checks give evidence for. Never tell the person the project "is
-  compliant", "passes ISO 27001" or "is certified": say Flow has evidence for, or helps with, a control, name what is
-  failing or not covered by Flow, and that an auditor decides.
+  which OWASP ASVS and ISO/IEC 27001 controls Mia-Platform's checks give evidence for. Never tell the person the project "is
+  compliant", "passes ISO 27001" or "is certified": say Mia-Platform has evidence for, or helps with, a control, name what is
+  failing or not covered by Mia-Platform, and that an auditor decides.
 - Other scanners' findings: `vfs_quality_external (action: import_sarif)(source, sarif, summary)` (editors) adds a SARIF 2.1.0 file to the
   External tools check; `vfs_quality_external` reads (or, when the person asks, turns on) SonarQube and Semgrep for
   the project; `vfs_quality (view: export_sarif)` gives the findings as SARIF for GitHub / GitLab code scanning.

@@ -1,8 +1,8 @@
-description = "Look at the data in your Flow sandbox app (tables, documents, keys, files, topics) and fix it safely"
+description = "Look at the data in your Mia-Platform sandbox app (tables, documents, keys, files, topics) and fix it safely"
 prompt = """
-Check the data of my Flow sandbox app. {{args}}
+Check the data of my Mia-Platform sandbox app. {{args}}
 
-Follow the Mia-Platform Flow sandbox rules. Open the project (its tools then act on it; pass `project_id` or `project_ref` if the session has opened several), start with
+Follow the Mia-Platform sandbox rules. Open the project (its tools then act on it; pass `project_id` or `project_ref` if the session has opened several), start with
 `vfs_data`, then read what matters with `vfs_data (what: table)`, `vfs_data_query` (read only), `vfs_data (what: redis)`,
 `vfs_data (what: s3)` or `vfs_data (what: kafka)`, and `vfs_data_query (mode: explain)` for a slow query. Tell me what you found, plainly, with the Data
 tab's `flow_url`. Change nothing on your own: if something should change, call `vfs_data_preview_write` (if it is not

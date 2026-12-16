@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
-  "name": "eu.mia-platform/flow",
-  "title": "Mia-Platform Flow",
-  "description": "Build, preview and ship apps in your Mia-Platform Flow sandbox.",
+  "name": "eu.mia-platform/mia-platform",
+  "title": "Mia-Platform",
+  "description": "Build, preview and ship apps in your Mia-Platform sandbox.",
   "version": "0.26.0",
   "websiteUrl": "https://mia-platform.eu",
   "remotes": [
@@ -12,7 +12,7 @@
     }
   ],
   "repository": {
-    "url": "https://github.com/mia-platform/mia-flow-plugin",
+    "url": "https://github.com/mia-platform/mia-platform-plugin",
     "source": "github"
   }
 }

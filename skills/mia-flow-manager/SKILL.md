@@ -1,12 +1,12 @@
 ---
 name: mia-flow-manager
-description: Load when running, configuring, testing or delivering the Mia-Platform Flow Manager Service (flow-manager, flow-manager-service, saga orchestrator, saga pattern, finite state machine, command/orchestration) in a Flow sandbox, or when someone mentions saga.json, machineDefinition, communicationProtocols, persistencyManagement, outputCommand, outgoingTransitions, businessStates, CONFIGURATIONS_FILE_PATH, SAGA_ID_PREFIX, POST /saga or POST /event.
+description: Load when running, configuring, testing or delivering the Mia-Platform Flow Manager Service (flow-manager, flow-manager-service, saga orchestrator, saga pattern, finite state machine, command/orchestration) in a Mia-Platform sandbox, or when someone mentions saga.json, machineDefinition, communicationProtocols, persistencyManagement, outputCommand, outgoingTransitions, businessStates, CONFIGURATIONS_FILE_PATH, SAGA_ID_PREFIX, POST /saga or POST /event.
 ---
 
 # Mia-Platform Flow Manager Service
 
-Not to be confused with **Mia-Platform Flow**, the product this plugin runs in: the Flow Manager is a Mia-Platform
-runtime plugin (a saga orchestrator) that you run as a service inside a Flow project.
+The Flow Manager is a component you add to an app, not the product this plugin connects to: a Mia-Platform
+runtime plugin (a saga orchestrator) that you run as a service inside a Mia-Platform project.
 
 ## 1. What it is, when to use it
 
@@ -181,28 +181,28 @@ A REST-only variant (no Kafka: commands go to an HTTP stub, events come in on `P
 services that execute commands: [references/examples.md](references/examples.md). Read it when the person does not
 want Kafka, or asks how to build the payment/shipping services.
 
-## 4. Run it in the Flow sandbox
+## 4. Run it in the Mia-Platform sandbox
 
 - Needs the plan's "Docker in the sandbox". The compose has only `image:` services, so set the builder once:
   `vfs_how_it_runs(action="set", service="order-saga", builder="compose:compose.yaml")`. The preview entry point is
-  `flow-manager` (the only service that publishes a host port); if Flow picks another, use
+  `flow-manager` (the only service that publishes a host port); if Mia-Platform picks another, use
   `vfs_runnables(action="set_entry", …, entry={service: "flow-manager", port: 3000})`.
 - **Image and registry.** The docs name the image `nexus.mia-platform.eu/core/flow-manager` (Mia-Platform security
   page); the Marketplace may list it as `core/flow-manager-service`. Nexus answers 401 without credentials and there is
   no public copy (none on ghcr.io/mia-platform or Docker Hub `miaplatform`, checked 2026-11-05). The person must add
-  their Mia-Platform Nexus account in Flow › Features › Connections, type Docker/OCI, host `nexus.mia-platform.eu` (in
-  a shared project, the owner's connection counts), unless the Flow admin set an organization pull account. If the pull
+  their Mia-Platform Nexus account in Mia-Platform › Features › Connections, type Docker/OCI, host `nexus.mia-platform.eu` (in
+  a shared project, the owner's connection counts), unless the Mia-Platform admin set an organization pull account. If the pull
   still fails with "not found", try the other repository name.
 - **Tag.** Pin a version, never `latest`. Current: **2.7.0** (2025-06-10, adds MongoDB 8 support and secrets
   resolution). Check the changelog page (link below) or the Console Marketplace for newer ones.
 - **Dependencies in the same compose**: `mongo:8.0` and `apache/kafka:3.9.1` (single-node KRaft). Do not point the
-  Flow Manager at Flow's own managed MongoDB/Kafka from inside compose. `kafka-init` creates both topics before the Flow
+  Flow Manager at Mia-Platform's own managed MongoDB/Kafka from inside compose. `kafka-init` creates both topics before the Flow
   Manager starts (an auto-created topic fails its first send and does not show in Data).
 - Config file: kept in the service folder and bind-mounted (`./config/saga.json:...:ro`)
   (it travels to Console Next as a ConfigMap). After editing it, restart the service (`vfs_preview_control`).
 - No secrets in this example (local MongoDB and Kafka without auth). With credentials, keep them out of `saga.json`:
   use the file form `{ "type": "file", "path": "/secrets/mongo" }` and provide the file with
-  `vfs_env_set(action="set_file", …, provides=…)` (see Configuration in the Flow rules), never a literal.
+  `vfs_env_set(action="set_file", …, provides=…)` (see Configuration in the Mia-Platform rules), never a literal.
 - Start: `vfs_get_preview_url(service_name="services/order-saga")`. Logs: `vfs_preview_status(view: logs)`, or
   `vfs_runnables(action="logs", compose_service="flow-manager", tail=200)` for the plugin's own lines (the configuration
   errors are there).
@@ -213,7 +213,7 @@ want Kafka, or asks how to build the payment/shipping services.
 ## 5. Test it
 
 1. Health: `GET /-/healthz` on the preview link → 200. `GET /machine-definition` → your machine.
-2. Create a saga (Flow's API tab, or `vfs_api_send`):
+2. Create a saga (Mia-Platform's API tab, or `vfs_api_send`):
    `POST /saga` with `{"associatedEntityId": "order-1", "metadata": {"amount": 42, "items": ["book"]}}` → the answer
    holds `sagaId` (prefixed with `SAGA_ID_PREFIX`). Keep it.
 3. Check the command: Data › In Docker › Kafka (`vfs_data` gives the `docker: "d-…"` id), then

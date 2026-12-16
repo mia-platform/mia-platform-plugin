@@ -1,4 +1,4 @@
-# Frontend → backend calls in the Flow preview
+# Frontend → backend calls in the Mia-Platform preview
 
 Every service of a project is served same-origin under `/api/preview/<project>/<service_path>/proxy/...`, e.g.
 `/api/preview/<project>/services/backend/proxy/api/items`. The frontend page lives under the same project prefix. This is the

@@ -1,6 +1,6 @@
 ---
 name: mia-crud-service
-description: Load when running, configuring, testing or delivering the Mia-Platform CRUD Service (crud-service, "CRUD", MongoDB REST API from JSON collection definitions) in a Flow sandbox, or when someone mentions collection definitions, COLLECTION_DEFINITION_FOLDER, VIEWS_DEFINITION_FOLDER, USER_ID_HEADER_KEY, MONGODB_URL, __STATE__, _q/_st query params, writable views or enableLookup.
+description: Load when running, configuring, testing or delivering the Mia-Platform CRUD Service (crud-service, "CRUD", MongoDB REST API from JSON collection definitions) in a Mia-Platform sandbox, or when someone mentions collection definitions, COLLECTION_DEFINITION_FOLDER, VIEWS_DEFINITION_FOLDER, USER_ID_HEADER_KEY, MONGODB_URL, __STATE__, _q/_st query params, writable views or enableLookup.
 ---
 
 # Mia-Platform CRUD Service
@@ -122,7 +122,7 @@ service lists it at start and fails on a missing folder). With a view, add
 `VIEWS_DEFINITION_FOLDER: /home/node/app/views`, mount its file
 (`./views/books-cheap.json:/home/node/app/views/books-cheap.json:ro`) and add its matching collection file.
 
-## 4. Run it in the Flow sandbox
+## 4. Run it in the Mia-Platform sandbox
 
 It needs the plan's "Docker in the sandbox".
 
@@ -132,7 +132,7 @@ It needs the plan's "Docker in the sandbox".
    `${MONGO_PASSWORD}`.
 3. The compose file has only `image:` services, so set the builder once:
    `vfs_how_it_runs(action="set", service="crud", builder="compose:compose.yaml")`.
-4. The preview opens the compose service that publishes a host port (`crud-service`, port 3000). If Flow picks another
+4. The preview opens the compose service that publishes a host port (`crud-service`, port 3000). If Mia-Platform picks another
    one: `vfs_runnables(action="set_entry", …, entry={service: "crud-service", port: 3000})`.
 5. Start it: `vfs_get_preview_url(service_name="services/crud")`. Wait for `vfs_preview_status` → `healthy: true`.
 6. Logs: `vfs_preview_status(view: logs)`, or `vfs_runnables(action="logs", compose_service="crud-service", tail=200)`
@@ -144,22 +144,22 @@ It needs the plan's "Docker in the sandbox".
 candidates). Read the current version in the changelog
 (https://docs.mia-platform.eu/docs/runtime-components/plugins/crud-service/changelog, or CHANGELOG.md in
 github.com/mia-platform/crud-service). Docker Hub `miaplatform/crud-service` has only `main` and rc tags; do not use it.
-`nexus.mia-platform.eu/core/crud-service` is the Console's image: it needs a Mia-Platform Nexus account, added in Flow ›
+`nexus.mia-platform.eu/core/crud-service` is the Console's image: it needs a Mia-Platform Nexus account, added in Mia-Platform ›
 Features › Connections as a Docker/OCI connection with host `nexus.mia-platform.eu` (in a shared project, the owner's).
 
 **Other project services** reach it at `CRUD_CRUD_SERVICE_URL` (folder `crud` + compose service `crud-service`; also
 `_HOST`, `_PORT`). Inside the same compose, use `http://crud-service:3000`. A caller should send the user id header
 (`userid: <id>`) on writes so `creatorId` / `updaterId` are meaningful.
 
-**The database** is the compose `mongo` service: Flow shows it in Data › In Docker (`vfs_data` → `docker`,
-id `d-…`). Do not point `MONGODB_URL` at Flow's own managed MongoDB from inside the compose.
+**The database** is the compose `mongo` service: Mia-Platform shows it in Data › In Docker (`vfs_data` → `docker`,
+id `d-…`). Do not point `MONGODB_URL` at Mia-Platform's own managed MongoDB from inside the compose.
 
 ## 5. Test it
 
 - Swagger UI of the running service: `<preview link>/documentation/` (the JSON spec at `/documentation/json`). The root
   path `/` has no page.
 - `vfs_api` lists the routes; `vfs_api_send(service="crud", method, path, body)` sends one through the preview. Same
-  from Flow's API tab.
+  from Mia-Platform's API tab.
 - Data tab, In Docker store `d-…`: look at the `books` collection, its documents and indexes.
 - Health: `GET /-/healthz` and `GET /-/ready`.
 
@@ -180,7 +180,7 @@ All routes, query parameters (`_q`, `_p`, `_rawp`, `_s`, `_l`, `_sk`, `_st`, `_u
 (`acl_rows`, `acl_read_columns`, `json-query-params-encoding`), bulk, import, upsert, state transitions and response
 codes: [references/http-api.md](references/http-api.md). Read it when building a client or a test plan.
 
-Traces: `ENABLE_TRACING=true` turns on the service's OpenTelemetry tracing. Whether its spans reach Flow's Traces tab
+Traces: `ENABLE_TRACING=true` turns on the service's OpenTelemetry tracing. Whether its spans reach Mia-Platform's Traces tab
 from inside a compose container is not documented; check `vfs_traces`, and fall back to the logs.
 
 ## 6. Deliver to Console Next (Publish → Mia-Platform Console)
@@ -203,7 +203,7 @@ production should use a managed one), the collection files → a ConfigMap, `mon
 Check in the review:
 - **The MongoDB password.** `MONGO_INITDB_ROOT_PASSWORD` becomes a key of the generated `mongo` credentials Secret, and
   a `user:pw@host` URL that repeats it is read from that Secret. `${MONGO_PASSWORD}` is interpolated from the folder's
-  `.env` and Flow's **variables** of the service, not from Flow's secrets: when the review warns that `MONGO_PASSWORD` has
+  `.env` and Mia-Platform's **variables** of the service, not from Mia-Platform's secrets: when the review warns that `MONGO_PASSWORD` has
   no value, check that `MONGODB_URL` still reads the generated password, or set `MONGODB_URL` on the Component.
 - **`USER_ID_HEADER_KEY`** is carried (names ending in `_HEADER_KEY`, `_PATH`, `_NAME`, `_URL` are not treated as secrets).
   `KEY_VAULT_NAMESPACE` and `KMS_GCP_KEY_RING` are treated as secret-looking and left out: set them in Console Next when

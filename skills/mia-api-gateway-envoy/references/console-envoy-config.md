@@ -1,7 +1,7 @@
 # Envoy API Gateway: the Console's advanced files and use cases
 
 What Mia-Platform Console (v15) lets you add to the Envoy configuration it generates, with the shapes from the Mia
-docs. In the Console these are files of Advanced › `api-gateway-envoy`. In a Flow sandbox there is no generator: put
+docs. In the Console these are files of Advanced › `api-gateway-envoy`. In a Mia-Platform sandbox there is no generator: put
 the same objects straight into `envoy.yaml` (drop `listener_name` and `order`, which are Console-only properties; a
 listener goes under `static_resources.listeners`, a cluster under `static_resources.clusters`, a route under the
 listener's `route_config.virtual_hosts[].routes`, an HTTP filter in `http_filters` before the router).
@@ -290,7 +290,7 @@ Dot-separated paths into a listener; `null` deletes, missing paths are created.
         idle_timeout: 60s
 ```
 
-plus a `LOGICAL_DNS` cluster `udp_cluster` to `udp-server:33333`. The Flow preview carries HTTP only: a UDP listener
+plus a `LOGICAL_DNS` cluster `udp_cluster` to `udp-server:33333`. The Mia-Platform preview carries HTTP only: a UDP listener
 cannot be tested through the preview link.
 
 Source: https://docs.mia-platform.eu/docs/products/console/api-console/advanced-section/api-gateway-envoy/extensions ,

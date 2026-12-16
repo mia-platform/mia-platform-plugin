@@ -1,6 +1,6 @@
 # Changing data and restore points
 
-Part of the Mia-Platform Flow rules, read when the task needs it.
+Part of the Mia-Platform rules, read when the task needs it.
 
 ## Inspect data freely, change it only with preview and summary
 

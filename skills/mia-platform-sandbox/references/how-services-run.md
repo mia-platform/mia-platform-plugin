@@ -1,10 +1,10 @@
 # How a service runs: builders, Compose, Dockerfiles
 
-Part of the Mia-Platform Flow rules, read when the task needs it.
+Part of the Mia-Platform rules, read when the task needs it.
 
 ## How a service runs: builders, compose files and Dockerfiles
 
-Use the tools, never a hand-written `.flow/service.json` or `.flow/project.json`: they write them exactly as Flow's Apps
+Use the tools, never a hand-written `.flow/service.json` or `.flow/project.json`: they write them exactly as Mia-Platform's Apps
 tab does, so the person sees the same choice there.
 
 - **`vfs_how_it_runs`** (how a service starts). `action="list"` (optionally `service`) shows the builders found (the
@@ -21,14 +21,14 @@ tab does, so the person sees the same choice there.
   `action="build_log"`, then open the preview; `action="rebuild"` builds again. `list` says which mode runs now.
 - **`vfs_runnables`** (the Dockerfiles and compose files found inside services, Apps › "Found in this service").
   `list` shows each file (`found`, `pinned`, `ignored`), its compose services, `problems` that stop a start (a bind-mounted
-  file the project lacks: provide it as a file secret from `missing_mounts`, see [configuration](configuration.md)) and `warnings`, plus compose files outside `services/` (`outside`, which Flow does
+  file the project lacks: provide it as a file secret from `missing_mounts`, see [configuration](configuration.md)) and `warnings`, plus compose files outside `services/` (`outside`, which Mia-Platform does
   not run) and the default app. `pin` makes a file an app of its own (`runner_name` `<service>--<kind>-<file>`), `ignore`
   hides it (`unpin`, `unignore` undo). For a pinned file: `start`, `stop`, `status` (the session and each compose
   service's state), `logs` (`compose_service` and `tail` for one compose service's own lines), `set_entry`
   (`entry={service, port}`: which compose service the preview opens; it applies at the next start), and
   `set_default_app` (`path`, or `service`, or `clear=true`: what "Open app" opens first).
-- **Never start containers with `docker compose up` or `docker run` in `vfs_bash`**: they belong to no Flow service, Apps
-  does not list them with one, nothing restarts them with the project, and Flow stops them after 30 minutes with no
+- **Never start containers with `docker compose up` or `docker run` in `vfs_bash`**: they belong to no Mia-Platform service, Apps
+  does not list them with one, nothing restarts them with the project, and Mia-Platform stops them after 30 minutes with no
   service of the project running. Pin the file with `vfs_runnables` (or make it the service with `vfs_how_it_runs`) and
   start it with `vfs_get_preview_url`; `docker ps`, `docker logs` and `docker compose down` in `vfs_bash` are fine.
 - Reading needs viewer access; every change, start and stop needs editor. Details: [references/project-tabs.md](references/project-tabs.md).
@@ -38,7 +38,7 @@ tab does, so the person sees the same choice there.
 One service folder is one process and one preview. When a project keeps a server and a front end together (a monorepo)
 and the user does not want to split it into two services:
 
-1. **It has a `docker-compose.yml` that builds the app** (a service with `build:`): leave it. Flow runs
+1. **It has a `docker-compose.yml` that builds the app** (a service with `build:`): leave it. Mia-Platform runs
    `docker compose up --build` as the service and previews the host port the entry service publishes. It needs the plan's
    "Docker in the sandbox"; say so if the preview says Docker is off. To choose the entry point write
    `.flow/service.json` with `{ "run": "compose", "entry": "<compose service>" }`; `{ "run": "docker", "port": <container
@@ -60,12 +60,12 @@ Asked to "create a docker compose" that runs several services together (the API,
 - **It is a service of its own:** `services/<name>/compose.yaml`, e.g. `services/stack/compose.yaml`. Name the file
   `compose.yaml` or `docker-compose.yml`.
 - **Its build contexts point at the sibling services:** `build: ../api`, `build: ../web`; volumes the same way
-  (`../api/db/init:/docker-entrypoint-initdb.d`). Never copy their code into the stack. Flow pulls those sibling folders
+  (`../api/db/init:/docker-entrypoint-initdb.d`). Never copy their code into the stack. Mia-Platform pulls those sibling folders
   when it runs the stack; paths outside the project are refused.
 - **Files only the stack uses** (a gateway's `Dockerfile`, its `nginx.conf`) live in its folder:
   `services/stack/gateway/Dockerfile`, `build: ./gateway`.
 - **Never** in `brain/` (docs and memory, never run), at the project root, or in a root `docker/` or `deploy/` folder:
-  Flow does not run it there (Apps then offers "Move to services/<name>").
+  Mia-Platform does not run it there (Apps then offers "Move to services/<name>").
 - **The project's other services reach its compose services** at `<STACK>_<SERVICE>_URL` (also `_HOST`, `_PORT`; the
   service's first port), e.g. `STACK_CRUD_SERVICE_URL`; `vfs_runnables` lists each one's `env`. Inside the stack they
   use the compose service name (`http://crud-service:3000`).

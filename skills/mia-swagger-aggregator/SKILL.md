@@ -1,6 +1,6 @@
 ---
 name: mia-swagger-aggregator
-description: "Load when the person wants to merge the OpenAPI / Swagger documents of several services into one, or to run the Mia-Platform Swagger Aggregator (swagger-aggregator, API Documentation Aggregator, API Portal backend, Documentation Portal) in the Flow sandbox or deliver it to Console Next; trigger words: swagger-aggregator, swagger-aggregator.json, CONFIG_FILE_PATH, MERGE_STRATEGY, subswaggers, baseSwagger, transformPaths, /openapi/v3/json, /swagger/json, nexus.mia-platform.eu/core/swagger-aggregator."
+description: "Load when the person wants to merge the OpenAPI / Swagger documents of several services into one, or to run the Mia-Platform Swagger Aggregator (swagger-aggregator, API Documentation Aggregator, API Portal backend, Documentation Portal) in the Mia-Platform sandbox or deliver it to Console Next; trigger words: swagger-aggregator, swagger-aggregator.json, CONFIG_FILE_PATH, MERGE_STRATEGY, subswaggers, baseSwagger, transformPaths, /openapi/v3/json, /swagger/json, nexus.mia-platform.eu/core/swagger-aggregator."
 ---
 
 # Mia-Platform Swagger Aggregator
@@ -20,7 +20,7 @@ Use it when:
 - the person wants filtered views (public vs internal, by tag): `includePaths`/`excludePaths` and `subswaggers`.
 
 Do not use it when there is only one service: that service already serves its own OpenAPI (Fastify `@fastify/swagger`
-at `/documentation/json`, FastAPI `/openapi.json`, springdoc `/v3/api-docs`); point clients there and use Flow's API tab.
+at `/documentation/json`, FastAPI `/openapi.json`, springdoc `/v3/api-docs`); point clients there and use Mia-Platform's API tab.
 It is not a gateway: it documents routes, it does not proxy calls.
 
 ## 2. Configuration
@@ -113,7 +113,7 @@ services:
 }
 ```
 
-## 4. Run it in the Flow sandbox
+## 4. Run it in the Mia-Platform sandbox
 
 - Needs the plan's "Docker in the sandbox".
 - Folder `services/api-docs/` with `compose.yaml`, `config/`, `specs/`. All services are `image:` only, so set the
@@ -124,13 +124,13 @@ services:
   current one is the top entry of the changelog (3.9.6 on 2025-07-25; check
   https://docs.mia-platform.eu/docs/runtime-components/plugins/swagger-aggregator/changelog). There is no public copy
   (not on ghcr.io/mia-platform, not on Docker Hub `miaplatform`); Nexus answers 401 without credentials.
-- **Registry access**: the person adds their Mia-Platform Nexus account (customer credentials) in Flow › Features ›
+- **Registry access**: the person adds their Mia-Platform Nexus account (customer credentials) in Mia-Platform › Features ›
   Connections, type Docker/OCI, host `nexus.mia-platform.eu`. In a shared project the OWNER's connections are used. An
-  organisation pull account set by the Flow admin also works if one is configured. Without either the pull fails with 401.
+  organisation pull account set by the Mia-Platform admin also works if one is configured. Without either the pull fails with 401.
 - Config files live in the service folder and are bind-mounted read-only, one mount per file or folder
   (Console Next carries both as ConfigMaps). Inside the stack, services call each other by compose name (`http://orders-docs/…`).
 - Other project services reach it at `API_DOCS_SWAGGER_AGGREGATOR_URL` (also `_HOST`, `_PORT`); `vfs_runnables` lists them.
-- It needs no database, no secret and no Flow-managed store.
+- It needs no database, no secret and no Mia-Platform-managed store.
 - Start: `vfs_get_preview_url(service_name="services/api-docs")`.
 - Logs: `vfs_runnables(action="logs", …, compose_service="swagger-aggregator", tail=200)` or `vfs_preview_status` (view: logs).
   A config that fails the schema shows up here right at start.
@@ -146,7 +146,7 @@ With the preview link `<P>`:
 - Same calls from the agent: `vfs_api_send(service="services/api-docs", method="GET", path="/openapi/v3/json")`; it
   returns status, body and the aggregator's log lines.
 - Quick check with jq: `curl -s <P>/openapi/v3/json | jq '.paths | keys'`.
-- Not documented yet: whether Flow's API tab (`vfs_api`) lists the endpoints of the merged document. If the person
+- Not documented yet: whether Mia-Platform's API tab (`vfs_api`) lists the endpoints of the merged document. If the person
   wants them there, check `vfs_api` output; otherwise give them the `/openapi/v3/json` link to import in their tool.
 - No traces or data: it has no store, so nothing in Data › In Docker except data stores you add for other services.
 

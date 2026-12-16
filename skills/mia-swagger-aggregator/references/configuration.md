@@ -1,7 +1,7 @@
 # Swagger Aggregator configuration reference
 
 The file named by `CONFIG_FILE_PATH`. The docs show it as a JS module (`module.exports = {…}`); Mia-Platform Console
-writes it as JSON (`swagger-aggregator.json`), and JSON is what to use in Flow. Validate it before starting: the
+writes it as JSON (`swagger-aggregator.json`), and JSON is what to use in Mia-Platform. Validate it before starting: the
 service does not start correctly with an invalid file.
 
 ## JSON schema (summary of the downloadable schema)
