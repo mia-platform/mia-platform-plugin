@@ -16,7 +16,7 @@
         "name": "Mia-Platform"
       },
       "repository": "https://github.com/mia-platform/mia-platform-plugin",
-      "license": "LicenseRef-Mia-Platform-Proprietary",
+      "license": "Apache-2.0",
       "keywords": [
         "mia-platform",
         "sandbox",

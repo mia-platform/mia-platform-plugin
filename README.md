@@ -33,6 +33,12 @@ Assistants with a shell can also use the `mia-flow` CLI (`brew install mia-platf
 keeps a local folder and a Mia-Platform project in sync both ways, and `mia-flow build` builds phone apps on your Mac. The
 plugin never installs it; the assistant asks you first.
 
+## License
+
+This plugin is licensed under [Apache-2.0](LICENSE). The licence covers the plugin only: the Mia-Platform service it
+connects to is a separate product with its own terms, and needs an account. The Mia-Platform name and logo are trademarks
+of Mia s.r.l. and are not licensed for other uses.
+
 ## Version
 
 0.26.0. Generated from Mia-Platform's plugin sources; issues and support: see the repository.
