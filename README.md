@@ -36,6 +36,8 @@ plugin never installs it; the assistant asks you first.
 ## Support and privacy
 
 - Support: info@mia-platform.eu
+- Privacy policy: https://mia-platform.github.io/mia-platform-plugin/privacy.html
+- Terms of service: https://mia-platform.github.io/mia-platform-plugin/terms.html
 
 ## License
 
@@ -45,4 +47,4 @@ of Mia s.r.l. and are not licensed for other uses.
 
 ## Version
 
-0.26.0. Generated from Mia-Platform's plugin sources; issues and support: see the repository.
+0.26.1. Generated from Mia-Platform's plugin sources; issues and support: see the repository.

@@ -1,6 +1,6 @@
 {
   "name": "mia-platform",
-  "version": "0.26.0",
+  "version": "0.26.1",
   "description": "Build, preview and ship apps in your Mia-Platform sandbox, following Mia-Platform's build rules.",
   "author": {
     "name": "Mia-Platform",
@@ -19,6 +19,8 @@
     "category": "Developer Tools",
     "websiteURL": "https://mia-platform.eu",
     "logo": "./assets/logo.png",
-    "composerIcon": "./assets/logo.png"
+    "composerIcon": "./assets/logo.png",
+    "privacyPolicyURL": "https://mia-platform.github.io/mia-platform-plugin/privacy.html",
+    "termsOfServiceURL": "https://mia-platform.github.io/mia-platform-plugin/terms.html"
   }
 }

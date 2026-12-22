@@ -3,7 +3,7 @@
   "name": "eu.mia-platform/mia-platform",
   "title": "Mia-Platform",
   "description": "Build, preview and ship apps in your Mia-Platform sandbox.",
-  "version": "0.26.0",
+  "version": "0.26.1",
   "websiteUrl": "https://mia-platform.eu",
   "remotes": [
     {

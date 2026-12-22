@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support · Mia-Platform for AI assistants</title>
+<meta name="description" content="Help with Mia-Platform and its plugin and connector.">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="brand-bar" aria-hidden="true"></div>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="logo" href="index.html"><img src="assets/mia-platform-logo-horizontal.svg" alt="Mia-Platform" width="168" height="32"></a>
+    <nav aria-label="Pages">
+      <a href="index.html">Documentation</a>
+      <a href="support.html" aria-current="page">Support</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </div>
+</header>
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Support</p>
+    <h1>Support</h1>
+    <p class="lead">Help with Mia-Platform and its plugin and connector.</p>
+  </div>
+</section>
+<main class="wrap content">
+<p>Help with <strong>Mia-Platform</strong> and its plugin and connector for Claude and other AI assistants.</p>
+<h2>Contact us</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>You need</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Help, or to report a problem</td>
+<td><a href="https://makeitapp.atlassian.net/servicedesk/customer/portal/21">Mia-Platform support portal</a></td>
+</tr>
+<tr>
+<td>Help if you cannot use the portal</td>
+<td>info@mia-platform.eu</td>
+</tr>
+<tr>
+<td>A privacy request</td>
+<td>privacy@mia-platform.eu</td>
+</tr>
+<tr>
+<td>To report a security problem</td>
+<td>info@mia-platform.eu, with "Security" in the subject. Please do not post it publicly</td>
+</tr>
+<tr>
+<td>To ask a question or share an idea</td>
+<td><a href="https://github.com/mia-platform/community/discussions">Mia-Platform Community</a></td>
+</tr>
+<tr>
+<td>Documentation</td>
+<td><a href="https://docs.mia-platform.eu/docs/products/flow/overview">Product documentation</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The AI app-building service is currently in beta, so features can change. Our <a href="https://docs.mia-platform.eu/release-notes/info/bug_policy">bug policy</a>
+explains how we rank problems by severity.</p>
+<p>If your organization has a support agreement, its hours and response times apply. Otherwise we answer Monday to Friday, 9:00 to 18:00
+Central European Time, except Italian public holidays, within 2 working days.</p>
+<p>You can also ask your AI assistant to report a Mia-Platform problem, where your Mia-Platform has problem reports turned on. It shows you the
+report first and sends it only if you agree.</p>
+<h2>What to include</h2>
+<ul>
+<li>What you were doing, what you expected, and what happened</li>
+<li>The time, and the exact error message</li>
+<li>The project name, and the AI assistant and plugin version you use</li>
+</ul>
+<p><strong>Never send passwords, tokens, keys or personal data.</strong></p>
+<h2>Common problems</h2>
+<p><strong>The assistant cannot find Mia-Platform's tools.</strong> In Claude Code, run <code>/mcp</code>, choose <strong>mia-platform</strong> and sign in. In the
+Claude apps, open your connectors, disconnect Mia-Platform and connect it again.</p>
+<p><strong>You get error 401, or sign-in repeats.</strong> In Claude Code, run <code>/mcp</code>, choose <strong>mia-platform</strong>, then <strong>Clear
+authentication</strong>, and sign in again.</p>
+<p><strong>You cannot sign in.</strong> You need an account with access to Mia-Platform. Ask your organization's administrator.</p>
+<p><strong>A preview does not start.</strong> In Claude Code, run <code>/mia-platform:fix-preview</code>. In other assistants, ask: "Check why my
+Mia-Platform preview does not start."</p>
+<p><strong>The tools appear twice.</strong> The plugin or connector is installed more than once. Keep one copy and remove the other.</p>
+<h2>Remove the plugin</h2>
+<p>In Claude Code:</p>
+<pre><code>claude plugin uninstall mia-platform@&lt;marketplace&gt;
+</code></pre>
+<p>Replace <code>&lt;marketplace&gt;</code> with the name shown by <code>claude plugin list</code>. In the Claude apps, disconnect Mia-Platform in your connectors.
+This does not delete your Mia-Platform projects.</p>
+<h2>Policies</h2>
+<ul>
+<li><a href="https://mia-platform.github.io/mia-platform-plugin/privacy.html">Privacy Policy</a></li>
+<li><a href="https://mia-platform.github.io/mia-platform-plugin/terms.html">Terms of Service</a></li>
+</ul>
+</main>
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <img src="assets/mia-platform-logo-horizontal-white.svg" alt="Mia-Platform" width="148" height="28">
+    <p>Plugin version 0.26.1 · <a href="https://github.com/mia-platform/mia-platform-plugin">Source on GitHub</a> · <a href="mailto:info@mia-platform.eu">info@mia-platform.eu</a></p>
+    <p class="small">Mia-Platform and its logo are trademarks of Mia s.r.l. The plugin's files are licensed under Apache-2.0.</p>
+  </div>
+  <div class="brand-bar" aria-hidden="true"></div>
+</footer>
+</body>
+</html>

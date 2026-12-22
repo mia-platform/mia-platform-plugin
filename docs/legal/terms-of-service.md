@@ -1,11 +1,6 @@
 # Mia-Platform: Terms of Service
 
-> DRAFT of 16 December 2026, for review by MIA's legal team. Not in force.
-> MIA's public Service Level Agreement refers to existing "Terms of Service or Subscription Agreement". Legal should
-> compare this draft with them first, and may prefer to extend them to Mia-Platform.
-> Every `[CONFIRM: …]` must be resolved, and this note removed, before publication.
-
-Last updated: [CONFIRM: publication date]
+Last updated: 22 December 2026
 
 ## 1. These terms
 
@@ -17,11 +12,11 @@ They cover **Mia-Platform** and the **Mia-Platform plugin and connector** for AI
 over these terms where they differ.**
 
 In this document, "Mia-Platform" means the AI app-building service: the sandbox, its web app, and the server the plugin
-connects to. [CONFIRM: whether it should also cover MIA's other products, such as Console, Catalog and AI Foundry]
+connects to. MIA's other products, such as Console,
+Catalog and AI Foundry, have their own terms.
 
 By using Mia-Platform or the Plugin you accept these terms. If you use them for an organization, you confirm that you are allowed
-to accept on its behalf. Mia-Platform is offered for professional use, not to consumers. [CONFIRM: business use only. If
-individuals can sign up, consumer law requires changes to these terms]
+to accept on its behalf. Mia-Platform is offered for professional use, not to consumers.
 
 ## 2. The service
 
@@ -30,8 +25,7 @@ The Plugin connects an AI assistant to that sandbox. The optional `mia-flow` com
 installs it.
 
 **The AI app-building service is currently in beta**, as stated in its [documentation](https://docs.mia-platform.eu/docs/products/flow/overview).
-Features can change or stop while we develop it. Features and limits also depend on your plan. [CONFIRM: it is still in
-beta when these terms are published]
+Features can change or stop while we develop it. Features and limits also depend on your plan.
 
 ## 3. Your account
 
@@ -88,11 +82,11 @@ responsible for the credentials you add and any costs they charge.
 ## 9. Fees
 
 Fees, if any, are in your order or plan. The Plugin itself is free of charge. Your AI assistant's provider may charge you
-separately. [CONFIRM: commercial conditions]
+separately. The fees and conditions of your Mia-Platform agreement apply.
 
 ## 10. Privacy
 
-The [Mia-Platform Privacy Policy]([CONFIRM: final address]) explains how we handle personal data. Where we process
+The [Mia-Platform Privacy Policy](https://mia-platform.github.io/mia-platform-plugin/privacy.html) explains how we handle personal data. Where we process
 personal data on behalf of your organization, the data processing agreement applies.
 
 ## 11. Availability and changes
@@ -109,7 +103,8 @@ Mia-Platform or other users at risk, or if the law requires it. Where possible w
 problem.
 
 When access ends, you can ask us for a copy of your projects within 30 days, unless the law prevents it. After that we may
-delete them. [CONFIRM: period and how to export]
+delete them. You can also export them yourself at any
+time as Git repositories.
 
 ## 13. Warranties and liability
 
@@ -118,8 +113,7 @@ To the extent the law allows, Mia-Platform and the Plugin are provided "as is" a
 To the extent the law allows:
 
 - neither party is liable for indirect damage, or for loss of profit, revenue or goodwill;
-- our total liability in any 12-month period is limited to [CONFIRM: the fees paid for Mia-Platform in that period, or a fixed
-  amount for free use].
+- our total liability in any 12-month period is limited to the fees paid for Mia-Platform in that period or, for free use, EUR 100.
 
 **Nothing in these terms excludes or limits liability for wilful misconduct or gross negligence, for death or personal
 injury, or in any other case where the law does not allow it.**
@@ -132,11 +126,11 @@ significant changes apply. If you do not agree, you can stop using Mia-Platform 
 ## 15. Law and disputes
 
 Italian law governs these terms, and the courts of Milan have exclusive jurisdiction, unless mandatory law provides
-otherwise. [CONFIRM]
+otherwise.
 
-[CONFIRM: under Articles 1341 and 1342 of the Italian Civil Code, clauses such as sections 11 to 15 may need specific
-written approval. Legal to decide how acceptance is collected]
+Under Articles 1341 and 1342 of the Italian Civil Code, you specifically approve sections 11 to 15 when you first sign
+in, separately from accepting these terms.
 
 ## 16. Contact
 
-Questions about these terms: **info@mia-platform.eu**. [CONFIRM: or a legal address] Help with Mia-Platform: see the Support page.
+Questions about these terms: **info@mia-platform.eu**. Help with Mia-Platform: see the Support page.

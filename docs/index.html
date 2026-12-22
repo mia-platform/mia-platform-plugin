@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mia-Platform for AI assistants · Mia-Platform for AI assistants</title>
+<meta name="description" content="Connect Claude and other AI assistants to your Mia-Platform sandbox: build, preview and ship apps.">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="brand-bar" aria-hidden="true"></div>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="logo" href="index.html"><img src="assets/mia-platform-logo-horizontal.svg" alt="Mia-Platform" width="168" height="32"></a>
+    <nav aria-label="Pages">
+      <a href="index.html" aria-current="page">Documentation</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </div>
+</header>
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Documentation</p>
+    <h1>Mia-Platform for AI assistants</h1>
+    <p class="lead">Connect Claude and other AI assistants to your Mia-Platform sandbox: build, preview and ship apps.</p>
+  </div>
+</section>
+<main class="wrap content">
+<h2>What it is</h2>
+<p>Mia-Platform gives every person a private sandbox in the cloud: their projects, a shell, live previews, data stores,
+traces, quality checks and publishing. The Mia-Platform connector lets your AI assistant work in that sandbox through
+Mia-Platform's remote MCP server. The plugin adds Mia-Platform's build rules and five commands on top of it, so the
+assistant creates and changes real projects, starts their previews, finds why a request fails, changes data safely and
+checks its work before saying it is done.</p>
+<p>Nothing runs on your machine. The server's address is <code>https://next.flow.cloud.mia-platform.eu/sandbox/mcp</code>.</p>
+<h2>Who can use it</h2>
+<p>Mia-Platform customers. You sign in with the Mia-Platform account your organization gave you, the first time the
+assistant uses a Mia-Platform tool. If you do not have an account, ask your organization's Mia-Platform administrator or
+write to <a href="mailto:info@mia-platform.eu">info@mia-platform.eu</a>.</p>
+<h2>Set up</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Assistant</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude (web, desktop, mobile)</td>
+<td>Settings › Connectors › Add custom connector, with the address <code>https://next.flow.cloud.mia-platform.eu/sandbox/mcp</code>. Then connect and sign in.</td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td><code>/plugin marketplace add mia-platform/mia-platform-plugin</code>, then <code>/plugin install mia-platform@mia-platform</code>. Run <code>/mcp</code> and choose <strong>mia-platform</strong> to sign in.</td>
+</tr>
+<tr>
+<td>Cursor</td>
+<td>Add this repository as a plugin, or add the MCP server <code>https://next.flow.cloud.mia-platform.eu/sandbox/mcp</code>.</td>
+</tr>
+<tr>
+<td>Codex</td>
+<td><code>codex plugin marketplace add mia-platform/mia-platform-plugin</code>, then enable <code>mia-platform</code>.</td>
+</tr>
+<tr>
+<td>Gemini CLI</td>
+<td><code>gemini extensions install https://github.com/mia-platform/mia-platform-plugin</code></td>
+</tr>
+<tr>
+<td>Any other MCP client</td>
+<td>Add the remote server <code>https://next.flow.cloud.mia-platform.eu/sandbox/mcp</code> (streamable HTTP, OAuth).</td>
+</tr>
+</tbody>
+</table></div>
+<p>When you connect, your browser opens Mia-Platform's sign-in page. After you sign in, the assistant acts as you: it sees
+the projects you can see and can change what you can change.</p>
+<h2>Commands</h2>
+<p>In Claude Code the commands are <code>/mia-platform:&lt;name&gt;</code>. In other assistants, ask for the same thing in your own words.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>new-app</code></td>
+<td>Builds a new app from a short description and gives you its preview link.</td>
+</tr>
+<tr>
+<td><code>fix-preview</code></td>
+<td>Finds why a preview does not start, from its build and run logs, and fixes it.</td>
+</tr>
+<tr>
+<td><code>debug-request</code></td>
+<td>Finds why a request fails, from its traces, and fixes the code.</td>
+</tr>
+<tr>
+<td><code>check-data</code></td>
+<td>Shows the app's data and changes it safely: it shows you each change first.</td>
+</tr>
+<tr>
+<td><code>check-quality</code></td>
+<td>Runs the quality and security checks and fixes what blocks publishing.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>What the tools do</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Tools</th>
+<th>Changes something?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Projects</td>
+<td><code>sandbox_list_projects</code>, <code>sandbox_create_project</code>, <code>sandbox_open_project</code>, <code>sandbox_share_project</code></td>
+<td>Creating and sharing do</td>
+</tr>
+<tr>
+<td>Files and code</td>
+<td><code>vfs_tree_json</code>, <code>vfs_read_file</code>, <code>vfs_grep</code>, <code>vfs_write_file</code>, <code>vfs_edit</code>, <code>vfs_file_ops</code>, <code>vfs_bash</code></td>
+<td>Writes, edits and commands do. Every write is a commit you can undo (<code>vfs_history</code>, <code>vfs_rollback</code>)</td>
+</tr>
+<tr>
+<td>Previews</td>
+<td><code>vfs_get_preview_url</code>, <code>vfs_preview_status</code>, <code>vfs_preview_control</code></td>
+<td>Starting, rebuilding and stopping do</td>
+</tr>
+<tr>
+<td>Data</td>
+<td><code>vfs_data</code>, <code>vfs_data_query</code>, <code>vfs_data_preview_write</code>, <code>vfs_data_apply_write</code>, <code>vfs_data_restore</code></td>
+<td>Only after a preview, and only once you agree</td>
+</tr>
+<tr>
+<td>Requests and APIs</td>
+<td><code>vfs_traces</code>, <code>vfs_api</code>, <code>vfs_api_get</code>, <code>vfs_api_send</code></td>
+<td><code>vfs_api_send</code> does (POST, PUT, PATCH, DELETE)</td>
+</tr>
+<tr>
+<td>Quality</td>
+<td><code>vfs_quality</code>, <code>vfs_quality_run</code></td>
+<td>Runs the checks; changes no code</td>
+</tr>
+<tr>
+<td>Settings</td>
+<td><code>vfs_env_list</code>, <code>vfs_env_set</code>, <code>vfs_jobs</code></td>
+<td>Setting variables, secrets and jobs does</td>
+</tr>
+<tr>
+<td>Publishing</td>
+<td><code>vfs_publish_info</code>, <code>vfs_publish_git</code>, <code>vfs_console</code></td>
+<td>Publishing does</td>
+</tr>
+<tr>
+<td>Your sandbox</td>
+<td><code>sandbox_status</code>, <code>sandbox_plan</code>, <code>sandbox_toolsets</code></td>
+<td>Turning tool sets on or off does</td>
+</tr>
+</tbody>
+</table></div>
+<p>Some tools are loaded only when needed. Ask the assistant to turn on a set, or let it call <code>sandbox_toolsets</code>.</p>
+<h2>Examples</h2>
+<ul>
+<li><em>Create a small app called "Team Notes": a page where I can add and list notes. Start the preview and give me the link.</em></li>
+<li><em>List my projects. Open the newest one and tell me in five lines what it does and which services it has.</em></li>
+<li><em>My preview does not start. Find out why from its logs and fix it.</em></li>
+<li><em>Show me the tables of my notes app and the last five rows. Then add a row "hello", and show me the change before you apply it.</em></li>
+<li><em>Call my app's API with a bad payload, find the failed request in the traces and explain why it failed.</em></li>
+<li><em>Run the quality checks and fix what blocks publishing.</em></li>
+</ul>
+<h2>Optional: the mia-flow command line</h2>
+<p>Assistants with a shell can also use the <code>mia-flow</code> command line (<code>brew install mia-platform/tap/mia-flow</code>). It keeps a
+folder on your computer and a Mia-Platform project in sync both ways. The plugin never installs it: the assistant asks
+you first.</p>
+<h2>Troubleshooting</h2>
+<p><strong>The assistant cannot find Mia-Platform's tools.</strong> In Claude Code, run <code>/mcp</code>, choose <strong>mia-platform</strong> and sign in. In
+the Claude apps, open your connectors, disconnect Mia-Platform and connect it again.</p>
+<p><strong>Error 401, or sign-in repeats.</strong> In Claude Code, run <code>/mcp</code>, choose <strong>mia-platform</strong>, then <strong>Clear authentication</strong>,
+and sign in again.</p>
+<p><strong>You cannot sign in.</strong> Your account needs access to Mia-Platform. Ask your organization's administrator.</p>
+<p><strong>The tools appear twice.</strong> The plugin or the connector is installed more than once. Keep one and remove the other.</p>
+<p>More on the <a href="support.html">Support</a> page.</p>
+<h2>Privacy and terms</h2>
+<p>What Mia-Platform does with your data is in the <a href="privacy.html">Privacy Policy</a>; the rules of use are in the
+<a href="terms.html">Terms of Service</a>. The plugin's files are licensed under Apache-2.0; the Mia-Platform service needs an account.</p>
+</main>
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <img src="assets/mia-platform-logo-horizontal-white.svg" alt="Mia-Platform" width="148" height="28">
+    <p>Plugin version 0.26.1 · <a href="https://github.com/mia-platform/mia-platform-plugin">Source on GitHub</a> · <a href="mailto:info@mia-platform.eu">info@mia-platform.eu</a></p>
+    <p class="small">Mia-Platform and its logo are trademarks of Mia s.r.l. The plugin's files are licensed under Apache-2.0.</p>
+  </div>
+  <div class="brand-bar" aria-hidden="true"></div>
+</footer>
+</body>
+</html>

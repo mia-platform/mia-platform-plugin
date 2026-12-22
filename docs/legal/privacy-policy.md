@@ -1,9 +1,6 @@
 # Mia-Platform: Privacy Policy
 
-> DRAFT of 16 December 2026, for review by MIA's legal team and Data Protection Officer. Not in force.
-> Every `[CONFIRM: …]` must be resolved, and this note removed, before publication.
-
-Last updated: [CONFIRM: publication date]
+Last updated: 22 December 2026
 
 This policy explains how personal data is handled when you use **Mia-Platform** and the **Mia-Platform plugin and
 connector** for AI assistants such as Claude. It is provided under Articles 13 and 14 of Regulation (EU)

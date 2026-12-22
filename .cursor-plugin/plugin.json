@@ -1,6 +1,6 @@
 {
   "name": "mia-platform",
-  "version": "0.26.0",
+  "version": "0.26.1",
   "description": "Build, preview and ship apps in your Mia-Platform sandbox, following Mia-Platform's build rules.",
   "author": {
     "name": "Mia-Platform",

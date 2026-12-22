@@ -1,7 +1,5 @@
 # Mia-Platform: Support
 
-> DRAFT of 16 December 2026, for review by MIA's support team. Remove this note before publication.
-
 Help with **Mia-Platform** and its plugin and connector for Claude and other AI assistants.
 
 ## Contact us
@@ -18,8 +16,8 @@ Help with **Mia-Platform** and its plugin and connector for Claude and other AI 
 The AI app-building service is currently in beta, so features can change. Our [bug policy](https://docs.mia-platform.eu/release-notes/info/bug_policy)
 explains how we rank problems by severity.
 
-If your organization has a support agreement, its hours and response times apply. [CONFIRM: hours and response target for
-everyone else]
+If your organization has a support agreement, its hours and response times apply. Otherwise we answer Monday to Friday, 9:00 to 18:00
+Central European Time, except Italian public holidays, within 2 working days.
 
 You can also ask your AI assistant to report a Mia-Platform problem, where your Mia-Platform has problem reports turned on. It shows you the
 report first and sends it only if you agree.
@@ -60,5 +58,5 @@ This does not delete your Mia-Platform projects.
 
 ## Policies
 
-- Privacy Policy: [CONFIRM: final address]
-- Terms of Service: [CONFIRM: final address]
+- [Privacy Policy](https://mia-platform.github.io/mia-platform-plugin/privacy.html)
+- [Terms of Service](https://mia-platform.github.io/mia-platform-plugin/terms.html)
