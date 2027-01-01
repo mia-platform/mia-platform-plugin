@@ -47,4 +47,4 @@ of Mia s.r.l. and are not licensed for other uses.
 
 ## Version
 
-0.26.1. Generated from Mia-Platform's plugin sources; issues and support: see the repository.
+0.27.0. Generated from Mia-Platform's plugin sources; issues and support: see the repository.
