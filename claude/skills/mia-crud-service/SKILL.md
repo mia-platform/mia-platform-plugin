@@ -166,17 +166,17 @@ id `d-…`). Do not point `MONGODB_URL` at Mia-Platform's own managed MongoDB fr
 - Data tab, In Docker store `d-…`: look at the `books` collection, its documents and indexes.
 - Health: `GET /-/healthz` and `GET /-/ready`.
 
-Requests to try (replace `$BASE` with the preview link, or `http://crud-service:3000` inside the stack):
+Requests to try with `vfs_api_send` (from another service of the stack the host is `http://crud-service:3000`). Bodies are
+JSON (`content-type: application/json`):
 
-```sh
-curl -X POST "$BASE/books/" -H 'content-type: application/json' -H 'userid: ada' \
-  -d '{"title":"Dune","author":"Frank Herbert","price":14.99}'          # → {"_id":"…"}
-curl "$BASE/books/?_l=10&_s=-price&_p=title,price"                        # list, sorted, projected
-curl "$BASE/books/?_q=%7B%22price%22%3A%7B%22%24lt%22%3A20%7D%7D"         # _q={"price":{"$lt":20}}
-curl "$BASE/books/count?_st=PUBLIC,DRAFT"
-curl -X PATCH "$BASE/books/<id>" -H 'content-type: application/json' -d '{"$set":{"price":9.99}}'
-curl -X POST "$BASE/books/<id>/state" -H 'content-type: application/json' -d '{"stateTo":"TRASH"}'
-curl "$BASE/books/export" -H 'accept: text/csv'
+```text
+POST   /books/             header userid: ada    {"title":"Dune","author":"Frank Herbert","price":14.99}    → {"_id":"…"}
+GET    /books/?_l=10&_s=-price&_p=title,price                                       list, sorted, projected
+GET    /books/?_q=%7B%22price%22%3A%7B%22%24lt%22%3A20%7D%7D                        _q={"price":{"$lt":20}}
+GET    /books/count?_st=PUBLIC,DRAFT
+PATCH  /books/<id>         {"$set":{"price":9.99}}
+POST   /books/<id>/state   {"stateTo":"TRASH"}
+GET    /books/export       header accept: text/csv
 ```
 
 All routes, query parameters (`_q`, `_p`, `_rawp`, `_s`, `_l`, `_sk`, `_st`, `_useEstimate`, `_exportOpts`), headers

@@ -1,6 +1,6 @@
 # Data, Traces, API, Quality, Apps, Publish and FinOps tools
 
-The tools behind Mia-Platform's Data, Traces, API and Quality tabs. They act on the open project (pass `project_id` or its `project_ref` once the session has opened several). Every answer is bounded: a cut list
+The tools behind Mia-Platform's Data, Traces, API and Quality tabs. They act on the open project (give `project_id` or its `project_ref` once the session has opened several). Every answer is bounded: a cut list
 says `truncated`, `shown`, `omitted` and how to see the rest (`next_offset`, `next_cursor`, `next_token`, a smaller
 `limit`, a filter). Most answers carry `flow_url`, the tab in Mia-Platform to give the person.
 

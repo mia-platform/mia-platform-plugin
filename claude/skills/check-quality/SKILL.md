@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 Check the quality of my Mia-Platform sandbox app before I publish it. $ARGUMENTS
 
-Follow the Mia-Platform sandbox rules. Open the project (its tools then act on it; pass `project_id` or `project_ref` if the session has opened several). Start the checks with
+Follow the Mia-Platform sandbox rules. Open the project (its tools then act on it; give `project_id` or `project_ref` if the session has opened several). Start the checks with
 `vfs_quality_run` (`before_publish=true`, or the `checks` I named, with a one-line `summary`, and `start_services=true` so
 stopped services get started for their tests and stopped after), follow it with `vfs_quality (view: status)` and
 `wait_seconds=90` until `done` is true (never sleep in `vfs_bash` to wait), then read what blocks with `vfs_quality (view: results)` (`blocking_only=true` first). Fix the causes in the

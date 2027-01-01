@@ -84,32 +84,34 @@ Other transitions answer 400. Setting the current state again succeeds and updat
 
 ## Examples
 
-```sh
-B=http://crud-service:3000
+Paths are relative to the service (`http://crud-service:3000` inside the stack, the preview link outside). Bodies are JSON
+(`content-type: application/json`). `_q` and `_exportOpts` are shown readable: URL-encode them in the request.
+
+```text
 # insert, bulk insert
-curl -X POST "$B/books/" -H 'content-type: application/json' -H 'userid: ada' -d '{"title":"Dune","price":14.99}'
-curl -X POST "$B/books/bulk" -H 'content-type: application/json' -d '[{"title":"Emma","price":8},{"title":"Ulysses","price":12}]'
+POST   /books/         header userid: ada    {"title":"Dune","price":14.99}
+POST   /books/bulk     [{"title":"Emma","price":8},{"title":"Ulysses","price":12}]
 # read: page 2 of 10, newest first, two fields, PUBLIC and DRAFT
-curl "$B/books/?_st=PUBLIC,DRAFT&_s=-createdAt&_sk=10&_l=10&_p=title,price"
-# filter {"price":{"$gte":10},"title":{"$regex":"^D","$options":"i"}}
-curl -G "$B/books/" --data-urlencode '_q={"price":{"$gte":10},"title":{"$regex":"^D","$options":"i"}}'
+GET    /books/?_st=PUBLIC,DRAFT&_s=-createdAt&_sk=10&_l=10&_p=title,price
+# filter
+GET    /books/?_q={"price":{"$gte":10},"title":{"$regex":"^D","$options":"i"}}
 # text search (needs a text index) and near (needs a geo index)
-curl -G "$B/books/" --data-urlencode '_q={"$text":{"$search":"dune"}}'
-curl -G "$B/shops/" --data-urlencode '_q={"position":{"$nearSphere":{"from":[9.18,45.43],"minDistance":0,"maxDistance":1200}}}'
-curl "$B/books/count"
-curl "$B/books/export" -H 'accept: text/csv' -G --data-urlencode '_exportOpts={"delimiter":";"}'
+GET    /books/?_q={"$text":{"$search":"dune"}}
+GET    /shops/?_q={"position":{"$nearSphere":{"from":[9.18,45.43],"minDistance":0,"maxDistance":1200}}}
+GET    /books/count
+GET    /books/export?_exportOpts={"delimiter":";"}    header accept: text/csv
 # update one, update many, bulk update, upsert
-curl -X PATCH "$B/books/<id>" -H 'content-type: application/json' -d '{"$set":{"price":9.99},"$inc":{"stock":1}}'
-curl -X PATCH "$B/books/?author=Frank%20Herbert&_st=PUBLIC" -H 'content-type: application/json' -d '{"$set":{"discount":true}}'
-curl -X PATCH "$B/books/bulk" -H 'content-type: application/json' -d '[{"filter":{"_id":"<id>"},"update":{"$set":{"discount":true}}}]'
-curl -X POST "$B/books/upsert-one?title=Dune" -H 'content-type: application/json' -d '{"$set":{"price":13},"$setOnInsert":{"stock":0}}'
+PATCH  /books/<id>     {"$set":{"price":9.99},"$inc":{"stock":1}}
+PATCH  /books/?author=Frank%20Herbert&_st=PUBLIC    {"$set":{"discount":true}}
+PATCH  /books/bulk     [{"filter":{"_id":"<id>"},"update":{"$set":{"discount":true}}}]
+POST   /books/upsert-one?title=Dune    {"$set":{"price":13},"$setOnInsert":{"stock":0}}
 # state: one, many
-curl -X POST "$B/books/<id>/state" -H 'content-type: application/json' -d '{"stateTo":"PUBLIC"}'
-curl -X POST "$B/books/state" -H 'content-type: application/json' -d '[{"filter":{"title":"Emma"},"stateTo":"TRASH"}]'
-# import a file, delete
-curl -X POST "$B/books/import" -F 'file=@books.csv'
-curl -X DELETE "$B/books/<id>"
-curl -X DELETE "$B/books/?_st=TRASH"
+POST   /books/<id>/state    {"stateTo":"PUBLIC"}
+POST   /books/state    [{"filter":{"title":"Emma"},"stateTo":"TRASH"}]
+# import a file (multipart/form-data, field "file", e.g. books.csv), delete
+POST   /books/import
+DELETE /books/<id>
+DELETE /books/?_st=TRASH
 ```
 
 ## Response codes

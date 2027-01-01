@@ -11,7 +11,7 @@ tab does, so the person sees the same choice there.
   detected stack, npm scripts, Python files, Makefile targets, each Dockerfile and compose file), the `recommended` one and
   the one `in_use`. When the preview says "No supported stack detected", or the person wants another start:
   `action="set", service, builder=<id from list>, option=<script or target>` (`port` when the app ignores `PORT`), or
-  `custom={start, port?, install?, build?}` (one line each), or `stack=true` (back to the detected stack). Pass
+  `custom={start, port?, install?, build?}` (one line each), or `stack=true` (back to the detected stack). Give
   `restart=true` to apply it now. A Dockerfile or compose builder needs the plan's "Docker in the sandbox".
 - **Dev or compiled** (the run mode, `vfs_how_it_runs` `action="set", service, mode`): `dev` runs the stack's dev server
   (hot reload: use it while iterating); `compiled` builds once with the preview base path and serves the build (a front end:

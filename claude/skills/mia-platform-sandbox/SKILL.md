@@ -100,11 +100,11 @@ and it stays on for the person's next ones. `data-changes`: `vfs_data_preview_wr
     from that, never resend it as is. Every hunk line starts with ' ', '+' or '-'; give each hunk a few non-blank unchanged lines. For simple
     replacements prefer `edits`. Check the answer's `hunks[].around` (where each hunk landed) instead of reading the
     file back.
-- Every write: pass `quiet: true` (`vfs_write_file`, `vfs_edit`, `vfs_file_ops`): the answer is only `success` and the
+- Every write: give `quiet: true` (`vfs_write_file`, `vfs_edit`, `vfs_file_ops`): the answer is only `success` and the
   commit (`commitSha`, or `commits` and `files` for a batch, `staged` in an open change set). Errors and warnings (a file
   another task claimed, someone editing it) still come in full: read and act on them. Leave it off when you need the
   file's details back.
-- Pass `summary` (or, on a batch, `message`) on every write (`vfs_write_file`, `vfs_edit`, `vfs_bash`, `vfs_file_ops (op: rm)`, `vfs_file_ops (op: mv)`, the scaffolds): one short line
+- Give `summary` (or, on a batch, `message`) on every write (`vfs_write_file`, `vfs_edit`, `vfs_bash`, `vfs_file_ops (op: rm)`, `vfs_file_ops (op: mv)`, the scaffolds): one short line
   in the user's language saying what the change does, e.g. "Leaderboard sorted by Elo, ties by games played". It is the
   commit message and what the project's Activity shows.
 - Never describe a change in prose instead of making it: call the tool, then report what you did.
@@ -113,14 +113,14 @@ and it stays on for the person's next ones. `data-changes`: `vfs_data_preview_wr
 
 ## Open a project first
 
-1. `sandbox_list_projects` shows the user's projects; `sandbox_open_project(project_id)` opens one. Calls without `project_id` then act on it: the open project belongs to this MCP session, so omit `project_id` while you work in that one project. Once the session has opened a second project (you switched, or other chats or agents of the same AI tool share the connection), a call without `project_id` is refused (`project_ambiguous`): pass `project_id`, or the short `project_ref` (`@xxxx`) that `sandbox_open_project` returned. Check the "Project: … (project_id …)" line at the end of each result. Before `sandbox_create_project`, look in `sandbox_list_projects` for a project to reopen (a retried request must not make a copy; a same-name create answers `same_name` with the existing id).
+1. `sandbox_list_projects` shows the user's projects; `sandbox_open_project(project_id)` opens one. Calls without `project_id` then act on it: the open project belongs to this MCP session, so omit `project_id` while you work in that one project. Once the session has opened a second project (you switched, or other chats or agents of the same AI tool share the connection), a call without `project_id` is refused (`project_ambiguous`): give `project_id`, or the short `project_ref` (`@xxxx`) that `sandbox_open_project` returned. Check the "Project: … (project_id …)" line at the end of each result. Before `sandbox_create_project`, look in `sandbox_list_projects` for a project to reopen (a retried request must not make a copy; a same-name create answers `same_name` with the existing id).
 2. For something new, first look for what colleagues already run (**Reuse before building**, below). Then
    `sandbox_create_project(name, description, stack)`. Give a real, specific name from the request
-   ("Payroll Vault", not "New Project"): the project id is derived from it and never changes. Pass `stack` (below) so the
+   ("Payroll Vault", not "New Project"): the project id is derived from it and never changes. Give `stack` (below) so the
    starter service is the right one the first time.
    When a curated template fits (`sandbox_list_projects (what: templates)`: CRUD with PostgreSQL, internal tool with sign-in and roles,
-   Kafka producer and consumer, dashboard, form with email), pass `template` instead of `stack`. To start from a project
-   the person can see (theirs or shared with them), pass `remix_of` (its code, without history or data;
+   Kafka producer and consumer, dashboard, form with email), give `template` instead of `stack`. To start from a project
+   the person can see (theirs or shared with them), give `remix_of` (its code, without history or data;
    `include_seed_data: true` only if they want its sample rows). Never copy someone's project by reading and rewriting
    its files.
 3. Before editing an existing project, read `brain/architecture.md` (the overview) and `brain/memory/` (notes from earlier
@@ -178,7 +178,7 @@ yourself. The preview detects a stack only from these files, so use a starter:
 | `artifact-react`, `artifact-html` | A small self-contained page with no backend: calculator, chart, quiz, game, dashboard over embedded data |
 | `artifact-design` | Logos and look-and-feel variants (edit only the VARIANTS block of `artifact.jsx`) |
 
-- Pass `stack` to `sandbox_create_project`. For a second service: `vfs_switch_service(name="backend")`, then
+- Give `stack` to `sandbox_create_project`. For a second service: `vfs_switch_service(name="backend")`, then
   `vfs_scaffold(stack=...)` (it covers backend stacks too), then your feature files.
 - Then replace the starter's placeholder (`src/App.tsx`, `src/App.vue`, `HelloController.java`, ...) with the real feature. Never
   leave placeholder text such as "App scaffold ready" on the page the user will see.
@@ -293,7 +293,7 @@ one redirect per page load to the app's own route.
 6. State the preview link plainly. When `vfs_get_preview_url` also returns `share_url`, give the person that one: it opens
    without signing in to Mia-Platform until `share_expires_at` (anyone with the link can view it), so it works for someone who uses
    only this AI tool. `preview_url` opens only for a person signed in to Mia-Platform in their browser.
-   Pass `allow_start: true` only when the person explicitly asks for a link that lets visitors start the app when it is
+   Give `allow_start: true` only when the person explicitly asks for a link that lets visitors start the app when it is
    down (it uses their sandbox hours); then say so (`share_allows_start`).
 7. App code never calls its own server at a root-absolute URL (`fetch('/api/books')`, `src="/logo.png"`): it skips the
    preview's path prefix (`/api/preview/<project>/services/<svc>/proxy/`) and 404s. Use the base path
@@ -466,7 +466,7 @@ Every failed or waiting result says what happened (`code`), whether the call ran
 | `idempotency_mismatch` (409) | that `idempotency_key` was used with other arguments | use a new key for a different change |
 
 - **`ran: false`**: the call was not run, nothing is lost: call it again as it is (a write included).
-- **`ran: "unknown"`**: it may have run. Pass an **`idempotency_key`** on every write (`vfs_write_file`, also with `files[]`,
+- **`ran: "unknown"`**: it may have run. Give an **`idempotency_key`** on every write (`vfs_write_file`, also with `files[]`,
   `vfs_edit`, `vfs_file_ops`): any unique string per change, e.g. `add-login-form-1`. Send the same call again with the same
   key: if the first one ran you get its result (`idempotent_replay`), nothing is written twice; with no key, check first
   (`vfs_history`, read the file) before writing again.

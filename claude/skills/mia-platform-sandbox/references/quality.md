@@ -8,7 +8,7 @@ Before you publish, or say a feature is ready to ship, run the project's quality
 known vulnerabilities, licences, SBOM) and clear what blocks the release gate:
 
 1. `vfs_quality_run(summary, before_publish=true, start_services=true)` starts the checks the project runs
-   before Publish (or `checks=[…]` for some of them). For a full run always pass `start_services: true`: the stopped
+   before Publish (or `checks=[…]` for some of them). For a full run always give `start_services: true`: the stopped
    services whose tests need their installed dependencies are started (within the plan's running-services limit; the
    ones that do not fit run one by one) and stopped again after, so a stopped service never blocks the gate with
    "Start <svc> once so its dependencies are installed" and one run is enough. Add `wait_seconds: 90` to get the result
